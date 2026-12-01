@@ -37,7 +37,12 @@ const ImageWithEffect = ({
             alt={alt}
             width={width}
             height={height}
-            className="w-[60px] lg:w-[70px] grayscale contrast-50 hover:filter-none transition duration-300"
+            unoptimized={src.endsWith(".svg")}
+            className={`w-[60px] lg:w-[70px] transition duration-300 ${
+              src.includes("github")
+                ? "dark:invert hover:brightness-90"
+                : "grayscale contrast-50 hover:filter-none"
+            }`}
             style={{
               position: "relative",
               zIndex: "1",
