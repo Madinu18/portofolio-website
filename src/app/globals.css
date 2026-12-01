@@ -3,25 +3,83 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --bg: #f6f7f3;
+  --surface: #ffffff;
+  --surface-2: #eceee6;
+  --text: #151713;
+  --body: #4a524b;
+  --border: rgba(0, 0, 0, 0.12);
+  --accent: #0f9f5f;
+  --accent-soft: rgba(15, 159, 95, 0.12);
+  --glow-github: rgba(15, 159, 95, 0.55);
+  --header-bg: rgba(246, 247, 243, 0.85);
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
+.dark {
+  --bg: #191a19;
+  --surface: #161617;
+  --surface-2: #202220;
+  --text: #ffffff;
+  --body: #adb7be;
+  --border: rgba(255, 255, 255, 0.1);
+  --accent: #1bfd9c;
+  --accent-soft: rgba(27, 253, 156, 0.12);
+  --glow-github: rgba(255, 255, 255, 0.9);
+  --header-bg: rgba(25, 26, 25, 0.85);
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes oc-marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes oc-marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.oc-marquee {
+  display: flex;
+  width: max-content;
+  gap: 0;
+  animation: oc-marquee-left 48s linear infinite;
+  will-change: transform;
+}
+
+.oc-marquee-reverse {
+  animation-name: oc-marquee-right;
+  animation-duration: 58s;
+}
+
+.oc-marquee-viewport:hover .oc-marquee,
+.oc-marquee-viewport:focus-within .oc-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oc-marquee {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+  }
 }
