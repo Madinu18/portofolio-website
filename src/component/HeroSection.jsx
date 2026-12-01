@@ -3,56 +3,54 @@ import Image from "next/image";
 import { TypeAnimation } from "react-type-animation";
 import ImageWithEffect from "./ImgWithEffect";
 
-const HeroSection = () => {
+const HeroSection = ({ site }) => {
+  const roles = site?.roles?.length ? site.roles : ["Electrical Engineer"];
+  const sequence = roles.flatMap((role) => [role, 2000]);
+  const paragraphs = (site?.bio || "").split(/\n{2,}/).filter(Boolean);
+
   return (
-    <section className="mb-10">
-      <div className="grid grid-cols-1 sm:grid-cols-12">
-        <div className="col-span-7 place-self-center text-center sm:text-left">
-          <h1 className="text-white mb-4 text-4xl sm:text-5xl lg:text-6xl font-extrabold">
-            <span className="text-transparent bg-clip-text bg-gradient-to-br from-[#1bfd9c] via-[#9ffd32] to-[#194000]">
-              Hello I&apos;m{" "}
-            </span>
-            <br></br>
+    <section className="mb-10" id="home">
+      <div className="grid grid-cols-1 gap-10 sm:grid-cols-12 sm:items-start">
+        <div className="sm:col-span-7">
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--accent)]">
+            {site?.greeting}
+          </p>
+
+          <h1 className="mt-3 text-4xl font-extrabold leading-[1.05] tracking-tight text-[var(--text)] sm:text-5xl lg:text-6xl">
+            {site?.name}
+          </h1>
+
+          <div className="mt-4 text-lg font-medium text-[var(--accent)] sm:text-xl">
             <TypeAnimation
-              sequence={[
-                "M Adi Nurhidayat",
-                2500,
-                "Electrical Engineer",
-                1000,
-                "Web Developer",
-                1000,
-                "Data Enthusiast",
-                1000,
-                "IoT Enthusiast",
-                1000,
-              ]}
+              sequence={sequence}
               wrapper="span"
-              speed={50}
+              speed={40}
               repeat={Infinity}
             />
-          </h1>
-          <p className="text-[#ADB7BE] text-base sm:text-lg mb-6 lg:text-xl">
-            I am a <span className="font-bold">fresh graduate</span> in
-            electrical engineering, with a passion for learning new things and a
-            strong understanding of coding skills. Additionally, I am familiar
-            with using <span className="font-bold">Git</span>. I am more of a{" "}
-            <span className="font-bold">team player</span> but can also work
-            effectively <span className="font-bold">independently</span>. You
-            can learn more about me through my{" "}
-            <span className="font-bold">LinkedIn profile</span>, or you can
-            follow my coding journey on{" "}
-            <span className="font-bold">my GitHub</span>. I am currently looking
-            for a <span className="font-bold">job</span>, so if you are
-            interested in <span className="font-bold">recruiting me</span>, feel
-            free to contact me through{" "}
-            <span className="font-bold">this website</span> or via{" "}
-            <span className="font-bold">my LinkedIn</span>.
-          </p>
-          <div className="flex justify-center sm:justify-start mb-2 sm:mb-0">
+          </div>
+
+          <div className="mt-6 max-w-xl space-y-4 border-l-2 border-[var(--accent)]/40 pl-4">
+            {paragraphs.length > 0 ? (
+              paragraphs.map((paragraph, index) => (
+                <p
+                  key={index}
+                  className="text-[15px] leading-7 text-[var(--body)]"
+                >
+                  {paragraph}
+                </p>
+              ))
+            ) : (
+              <p className="text-[15px] leading-7 text-[var(--body)]">
+                {site?.tagline}
+              </p>
+            )}
+          </div>
+
+          <div className="mt-7 flex flex-wrap items-center">
             <ImageWithEffect
-              href="https://www.linkedin.com/in/madinurhidayat/"
+              href={site?.linkedin || "https://www.linkedin.com/in/madinurhidayat/"}
               src="/img/linkedin.svg"
-              alt="Image 1"
+              alt="LinkedIn"
               width={60}
               height={60}
               border="rounded-lg"
@@ -60,25 +58,28 @@ const HeroSection = () => {
               gColor="#0288D1"
             />
             <ImageWithEffect
-              href="https://github.com/Madinu18"
+              href={site?.github || "https://github.com/Madinu18"}
               src="/img/github.png"
-              alt="Image 1"
+              alt="GitHub"
               width={60}
               height={60}
               border="rounded-full"
-              color="bg-[#ffffff]"
-              gColor="#ffffff"
+              color="bg-[var(--accent)]"
+              gColor="var(--glow-github)"
             />
           </div>
         </div>
-        <div className="col-span-5 place-self-center mt-4 lg:mt-0 justify-center">
-          <Image
-            className="rounded-full relative w-[200px] h-[200px] lg:w-[400px] lg:h-[400px]"
-            src="/img/profile-website.png"
-            alt="profile"
-            width={1000}
-            height={1000}
-          />
+
+        <div className="sm:col-span-5">
+          <div className="mx-auto w-[220px] overflow-hidden rounded-xl border border-[var(--border)] sm:ml-auto sm:mr-0 lg:w-[340px]">
+            <Image
+              src={site?.photo || "/img/profile-website.png"}
+              alt={site?.name || "Profile photo"}
+              width={1000}
+              height={1000}
+              className="aspect-square h-auto w-full object-cover"
+            />
+          </div>
         </div>
       </div>
     </section>

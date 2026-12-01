@@ -1,0 +1,15 @@
+{
+  "name": "M Adi Nurhidayat",
+  "greeting": "Hello, I'm",
+  "roles": [
+    "Electrical Engineer",
+    "Web Developer",
+    "Sysadmin",
+    "IoT Enthusiast"
+  ],
+  "tagline": "Electrical engineer working across embedded systems, web applications, and Linux infrastructure — from building IoT devices to running the servers behind them.",
+  "bio": "",
+  "photo": "/img/profile-website.png",
+  "linkedin": "https://www.linkedin.com/in/madinurhidayat/",
+  "github": "https://github.com/Madinu18"
+}
