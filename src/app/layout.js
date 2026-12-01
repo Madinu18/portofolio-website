@@ -8,9 +8,25 @@ export const metadata = {
   description: 'This website is a portofolio of Muhammad Adi Nurhidayat',
 }
 
+const themeScript = `
+try {
+  var stored = localStorage.getItem('theme');
+  if (stored === 'light') {
+    document.documentElement.classList.remove('dark');
+  } else {
+    document.documentElement.classList.add('dark');
+  }
+} catch (error) {
+  document.documentElement.classList.add('dark');
+}
+`
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className={inter.className}>{children}</body>
     </html>
   )

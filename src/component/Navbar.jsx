@@ -7,6 +7,7 @@ import MenuOverlay from "./MenuOverlay";
 import styles from "./glowButton.module.css";
 import Modal from "./Modal";
 import { motion } from "framer-motion";
+import ThemeToggle from "./ThemeToggle";
 
 const navLinks = [
   {
@@ -31,33 +32,35 @@ const Navbar = () => {
   const closeModal = () => setModalOpen(false);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-10 bg-[#191A19] bg-opacity-100 ">
-      <div className="flex flex-wrap items-center justify-between mx-auto pt-8 pb-8 pr-12 pl-12">
+    <nav
+      className="fixed top-0 left-0 right-0 z-10 border-b border-[var(--border)]"
+      style={{ backgroundColor: "var(--header-bg)", backdropFilter: "blur(8px)" }}
+    >
+      <div className="flex flex-wrap items-center justify-between mx-auto pt-6 pb-6 pr-6 pl-6 md:pr-12 md:pl-12">
         <Link
           href={"/"}
-          className="text-2xl md:text-4xl text-white font-semibold"
+          className="text-2xl md:text-4xl text-[var(--text)] font-semibold"
         >
           PORTOFOLIO
         </Link>
-        <div className="mobile-menu block md:hidden">
-          {!navbarOpen ? (
-            <button
-              onClick={() => setNavbarOpen(true)}
-              className="flex items-center px-3 py-2 border rounded border-slate-200 text-slate-200 hover:border-white"
-            >
+
+        <div className="flex items-center gap-3 md:hidden">
+          <ThemeToggle />
+          <button
+            onClick={() => setNavbarOpen(!navbarOpen)}
+            aria-label={navbarOpen ? "Close menu" : "Open menu"}
+            className="flex items-center px-3 py-2 border rounded border-[var(--border)] text-[var(--text)] hover:border-[var(--accent)]"
+          >
+            {!navbarOpen ? (
               <Bars3Icon className="h-5 w-5" />
-            </button>
-          ) : (
-            <button
-              onClick={() => setNavbarOpen(false)}
-              className="flex items-center px-3 py-2 border rounded border-slate-200 text-slate-200 hover:border-white"
-            >
+            ) : (
               <XMarkIcon className="h-5 w-5" />
-            </button>
-          )}
+            )}
+          </button>
         </div>
+
         <div
-          className="menu hidden md:flex md:items-center md:space-x-8 md:w-auto"
+          className="menu hidden md:flex md:items-center md:space-x-6 md:w-auto"
           id="navbar"
         >
           <ul className="flex p-4 md:p-0 sd:flex-row md:space-x-8 mt-0">
@@ -67,18 +70,22 @@ const Navbar = () => {
               </li>
             ))}
           </ul>
-          <button onClick={openModal} className={`${styles.btn}`}>
-            Contact Me
-          </button>
+          <div className="flex items-center gap-3">
+            <ThemeToggle />
+            <button onClick={openModal} className={`${styles.btn}`}>
+              Contact Me
+            </button>
+          </div>
         </div>
       </div>
+
       {navbarOpen ? (
         <>
           <motion.div
             className="flex flex-col my-5 items-center"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeInOut" }}
+            transition={{ duration: 0.5, ease: "easeInOut" }}
           >
             <MenuOverlay links={navLinks} />
             <button
@@ -90,6 +97,7 @@ const Navbar = () => {
           </motion.div>
         </>
       ) : null}
+
       {modalOpen && <Modal closeModal={closeModal} />}
     </nav>
   );
