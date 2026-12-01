@@ -1,0 +1,398 @@
+[
+  {
+    "slug": "real-time-chat-website",
+    "title": "Real-Time Chat Website",
+    "tagline": "A live chat app for one-to-one and group conversations, backed by Firebase.",
+    "summary": "A real-time chat website that lets users talk one-to-one or in groups using Firebase Realtime Database as the backend. Built with Next.js and Tailwind CSS for an interactive, responsive chat experience.",
+    "year": "2024",
+    "role": "Full-stack developer",
+    "tech": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Firebase Realtime Database"
+    ],
+    "repo": "https://github.com/Madinu18/real-time-chat-web",
+    "cover": "/projects/real-time-chat.jpg",
+    "accent": "#1bfd9c",
+    "sections": {
+      "overview": "Real-Time Chat Website is a web application for direct and group conversations. Messages are stored in Firebase Realtime Database so participants see updates as they happen instead of refreshing the page. The interface is built with Next.js and styled with Tailwind CSS.",
+      "problem": "Simple chat demos usually update only after a page reload, which breaks the feeling of a live conversation. Supporting group chat also means keeping every participant in sync while the interface stays responsive as new messages arrive in the background.",
+      "approach": "I used Firebase Realtime Database as the single source of truth for conversations and messages, then subscribed the client to those records. Next.js provided the routing and page structure, while Tailwind CSS kept the message layout consistent across screen sizes. Reads and writes stayed small so the client could react to database events directly instead of polling.",
+      "howItWorks": "A user opens the chat page and selects or creates a conversation. The client listens to the matching Firebase Realtime Database path; when a message is written, Firebase pushes the change to every subscribed client and each client re-renders the message list. Messages are written from the browser to the database, so the UI updates as soon as the write is acknowledged.",
+      "results": "The result is a working chat that supports both direct and group conversations with live message updates. It shows how a managed backend such as Firebase can replace a custom WebSocket server for a small chat product. The code is public on GitHub and can be run locally with your own Firebase configuration."
+    },
+    "diagram": {
+      "title": "Message flow",
+      "caption": "A message is written to Firebase Realtime Database and pushed to every subscribed client.",
+      "nodes": [
+        {
+          "id": "user",
+          "label": "User",
+          "kind": "client"
+        },
+        {
+          "id": "chat-ui",
+          "label": "Chat UI (Next.js)",
+          "kind": "client"
+        },
+        {
+          "id": "realtime-db",
+          "label": "Firebase Realtime Database",
+          "kind": "data"
+        },
+        {
+          "id": "peers",
+          "label": "Other participants",
+          "kind": "client"
+        }
+      ],
+      "edges": [
+        {
+          "from": "user",
+          "to": "chat-ui",
+          "label": "sends message"
+        },
+        {
+          "from": "chat-ui",
+          "to": "realtime-db",
+          "label": "writes message"
+        },
+        {
+          "from": "realtime-db",
+          "to": "peers",
+          "label": "pushes update"
+        },
+        {
+          "from": "peers",
+          "to": "chat-ui",
+          "label": "renders message"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "portfolio-website",
+    "title": "Portfolio Website",
+    "tagline": "A personal site that presents my profile, skills, and the projects I have built.",
+    "summary": "A personal portfolio website that showcases my information, skills, and all the projects I have worked on. Built with Next.js and Tailwind CSS, with content organized into reusable sections and shared project data.",
+    "year": "2024",
+    "role": "Designer & developer",
+    "tech": [
+      "Next.js",
+      "React",
+      "Tailwind CSS"
+    ],
+    "repo": "https://github.com/Madinu18/portofolio-website",
+    "cover": "/projects/portofolio-website.jpg",
+    "accent": "#60a5fa",
+    "sections": {
+      "overview": "This portfolio website presents my profile, skills, and the projects I have worked on. It is built with the Next.js App Router and styled with Tailwind CSS. The content is defined in React components and static assets, which keeps the site fast and simple to deploy.",
+      "problem": "I needed one place where recruiters and collaborators could see who I am, what I work with, and what I have built. Spreading that information across a résumé and separate repositories made the projects harder to follow in context. The site also had to stay easy to update as new projects were finished.",
+      "approach": "I split the page into focused sections for the hero, skills, projects, and contact information, each as its own component. Tailwind utility classes handle the dark theme, spacing, and responsive layout, while Next.js provides routing and metadata. Project cards share one component, and the project list now comes from a single data module so a new entry only has to be added once.",
+      "howItWorks": "A visitor loads the home page and scrolls through the anchored sections. The projects section reads the shared project data and renders a card for each entry with its cover image, summary, and links. Each card and cover also points to a dedicated article page under /projects/[slug], which is statically generated from the same data at build time.",
+      "results": "The site is a live, responsive portfolio that works on both mobile and desktop. Centralizing the project data made it possible to add per-project article pages without duplicating content. It is also the base for the CMS work planned in the next phase."
+    },
+    "diagram": {
+      "title": "Page rendering",
+      "caption": "The App Router composes section components, which read from shared project data.",
+      "nodes": [
+        {
+          "id": "visitor",
+          "label": "Visitor",
+          "kind": "client"
+        },
+        {
+          "id": "app-router",
+          "label": "Next.js App Router",
+          "kind": "service"
+        },
+        {
+          "id": "sections",
+          "label": "Section components",
+          "kind": "service"
+        },
+        {
+          "id": "project-data",
+          "label": "projects.js data",
+          "kind": "data"
+        },
+        {
+          "id": "pages",
+          "label": "Home & project articles",
+          "kind": "output"
+        }
+      ],
+      "edges": [
+        {
+          "from": "visitor",
+          "to": "app-router",
+          "label": "requests page"
+        },
+        {
+          "from": "app-router",
+          "to": "sections",
+          "label": "renders sections"
+        },
+        {
+          "from": "sections",
+          "to": "project-data",
+          "label": "reads projects"
+        },
+        {
+          "from": "project-data",
+          "to": "pages",
+          "label": "builds cards & articles"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "carcinamon-backend-api",
+    "title": "Backend API for Carcinamon Community Apps",
+    "tagline": "Backend services that bring toxicity sentiment analysis into a community app for cancer patients.",
+    "summary": "The backend API for the Carcinamon Community apps, built as my capstone project in the Bangkit 2023 program. It provides a Machine Learning API for toxicity sentiment analysis plus post and comment connectivity APIs that link those results back to community content.",
+    "year": "2024",
+    "role": "Backend developer",
+    "tech": [
+      "REST API",
+      "Google Cloud Run",
+      "Cloud Functions",
+      "Machine Learning"
+    ],
+    "repo": "https://github.com/Madinu18/Backend-Carcinamon-Comunity-apps",
+    "cover": "/projects/backend-carcinamon-apps.jpg",
+    "accent": "#f472b6",
+    "sections": {
+      "overview": "The Carcinamon Community backend provides the APIs behind an app that connects cancer patients with each other. It exposes three services: a Machine Learning API for toxicity sentiment analysis, a Post-ML Connectivity API, and a Comment-ML Connectivity API. The project was built as my capstone project in the Bangkit 2023 program.",
+      "problem": "Community posts and comments can contain toxic language that discourages patients from taking part. The app needed a reliable way to send text to a sentiment model and receive a toxicity assessment without embedding the model in the client. The backend also had to connect each result back to the correct post or comment.",
+      "approach": "We split the backend into three small services, each with a clear responsibility, and connected them through HTTP APIs. The Machine Learning API and the Post-ML Connectivity API were deployed to Google Cloud Run, while the Comment-ML Connectivity API ran as a Cloud Function triggered by comment events. Keeping prediction separate from the connectivity layers made each service easier to deploy and reason about.",
+      "howItWorks": "When a user writes a post or comment, the app calls the matching connectivity API. That service forwards the text to the Machine Learning API, which returns a toxicity sentiment result. The connectivity service attaches or returns that result with the post or comment, so the client can decide how to present or moderate the content.",
+      "results": "The capstone delivered a working backend with three documented APIs that the community app could call. It showed how a sentiment model can be wrapped as a service and integrated into existing post and comment flows. The repository documents the API split and the deployment target for each service."
+    },
+    "diagram": {
+      "title": "Toxicity check flow",
+      "caption": "Connectivity APIs forward posts and comments to the Machine Learning API and attach the result.",
+      "nodes": [
+        {
+          "id": "app",
+          "label": "Community app",
+          "kind": "client"
+        },
+        {
+          "id": "connectivity",
+          "label": "Post / Comment API",
+          "kind": "service"
+        },
+        {
+          "id": "ml-api",
+          "label": "Machine Learning API",
+          "kind": "service"
+        },
+        {
+          "id": "model",
+          "label": "Sentiment model",
+          "kind": "service"
+        },
+        {
+          "id": "result",
+          "label": "Toxicity label",
+          "kind": "data"
+        }
+      ],
+      "edges": [
+        {
+          "from": "app",
+          "to": "connectivity",
+          "label": "submits text"
+        },
+        {
+          "from": "connectivity",
+          "to": "ml-api",
+          "label": "requests analysis"
+        },
+        {
+          "from": "ml-api",
+          "to": "model",
+          "label": "runs inference"
+        },
+        {
+          "from": "model",
+          "to": "result",
+          "label": "returns score"
+        },
+        {
+          "from": "result",
+          "to": "app",
+          "label": "attaches to content"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "iot-smart-lock-rfid",
+    "title": "Prototype IoT Smart Lock Door Using RFID",
+    "tagline": "An ESP32 door lock prototype that unlocks with RFID cards and reports activity to a mobile app.",
+    "summary": "A prototype IoT smart door lock built with an ESP32, an RFID reader, and a servo motor. A Codular mobile app monitors the device, while Firebase Realtime Database stores access events and sensor data.",
+    "year": "2024",
+    "role": "IoT developer",
+    "tech": [
+      "ESP32",
+      "RFID RC522",
+      "Servo motor",
+      "Firebase Realtime Database",
+      "Codular"
+    ],
+    "repo": "https://github.com/Madinu18/IoT-Smart-Door-Lock-Prototype-project",
+    "cover": "/projects/prototype-iot-smartlockdoor-rfid.jpg",
+    "accent": "#fbbf24",
+    "sections": {
+      "overview": "This project is a prototype of an IoT smart door lock that uses RFID cards for access control. An ESP32 reads RFID tags, drives a servo to lock or unlock the door, and reports activity to a mobile app built with Codular. Firebase Realtime Database stores the data used by the system.",
+      "problem": "Physical keys are easy to lose and hard to revoke when several people need access to the same door. The prototype needed a way to grant access with a card, relock the door automatically, and still let the owner see what happened. It also had to react to forced-entry attempts instead of handling only normal unlocks.",
+      "approach": "I combined an ESP32, an RC522 RFID reader, a servo motor, an SW-420 vibration sensor, and a buzzer on one prototype board. The ESP32 firmware validates the card, moves the servo, and uses the vibration sensor and buzzer for tamper alerts. Codular provided the companion Android interface, and Firebase Realtime Database kept device and access data in sync.",
+      "howItWorks": "A user taps an RFID card on the RC522 reader. The ESP32 checks the card UID against the allowed list; if it matches, the servo turns to unlock the door for a short period and the event is written to Firebase. If the vibration sensor detects a strong knock while the door is locked, the buzzer sounds as an alert. The Codular app reads the same Firebase records so the owner can monitor access events.",
+      "results": "The prototype demonstrated card-based unlocking, automatic relocking, and a tamper alert on a physical door model. It also produced a working mobile monitoring interface and a documented hardware list so the build can be repeated. As a prototype, it proves the flow rather than serving as a production-grade lock."
+    },
+    "diagram": {
+      "title": "Access control flow",
+      "caption": "The ESP32 validates the card, drives the lock, and syncs events to the Codular app through Firebase.",
+      "nodes": [
+        {
+          "id": "card",
+          "label": "RFID card",
+          "kind": "input"
+        },
+        {
+          "id": "esp32",
+          "label": "ESP32 + RC522",
+          "kind": "device"
+        },
+        {
+          "id": "servo",
+          "label": "Servo lock",
+          "kind": "output"
+        },
+        {
+          "id": "vibration",
+          "label": "Vibration sensor",
+          "kind": "input"
+        },
+        {
+          "id": "firebase",
+          "label": "Firebase Realtime Database",
+          "kind": "data"
+        },
+        {
+          "id": "app",
+          "label": "Codular app",
+          "kind": "client"
+        }
+      ],
+      "edges": [
+        {
+          "from": "card",
+          "to": "esp32",
+          "label": "card UID"
+        },
+        {
+          "from": "esp32",
+          "to": "servo",
+          "label": "unlock / relock"
+        },
+        {
+          "from": "vibration",
+          "to": "esp32",
+          "label": "knock signal"
+        },
+        {
+          "from": "esp32",
+          "to": "firebase",
+          "label": "logs event"
+        },
+        {
+          "from": "firebase",
+          "to": "app",
+          "label": "syncs status"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "plant-watering-robot",
+    "title": "Plant Watering Robot",
+    "tagline": "A line-following robot that follows a taped track and waters plants at color markers.",
+    "summary": "A line-following robot with a watering mechanism, built with an Arduino Uno, infrared sensors, and a TCS3200 color sensor. It follows a black-tape track, sprays plants marked in green, and stops at a blue end marker.",
+    "year": "2024",
+    "role": "Hardware & firmware developer",
+    "tech": [
+      "Arduino Uno",
+      "Infrared sensors",
+      "TCS3200 color sensor",
+      "L293D motor driver",
+      "Fusion 360"
+    ],
+    "repo": "https://github.com/Madinu18/Line-Following-Robot-for-Plant-Watering",
+    "cover": "/projects/plant-watering-robot.jpg",
+    "accent": "#a78bfa",
+    "sections": {
+      "overview": "Plant Watering Robot is a line-following robot that moves along a track and waters plants along the way. It uses an Arduino Uno, infrared sensors for line detection, and a TCS3200 color sensor to decide when to spray. The chassis was designed in Fusion 360 and the firmware was written in the Arduino IDE.",
+      "problem": "Watering a row of plants by hand is repetitive, and a simple timed pump does not know where the plants actually are. The robot needed to follow a predefined path reliably and water only at the right spots. It also had to stop at the end of the route instead of running off the track.",
+      "approach": "I built the robot around an Arduino Uno with an L293D motor driver shield, two infrared sensors for line following, and a TCS3200 color sensor. The track is made from black tape, green markers indicate plants that need water, and a blue marker marks the end. The firmware combines line correction with color readings, and the body was modelled in Fusion 360 and 3D printed.",
+      "howItWorks": "The infrared sensors read the black tape and the Arduino adjusts the left and right motors to keep the robot centered. When the TCS3200 detects a green marker, the Arduino activates the water pump for a short spray. When it detects blue, the robot stops, marking the end of the route.",
+      "results": "The robot followed the taped track and watered the marked plants in a live demonstration. It stopped at the blue end marker as intended, and the build, wiring, and 3D model are documented in the repository. The project was a team effort and the result is a functional prototype rather than a field-ready agricultural robot."
+    },
+    "diagram": {
+      "title": "Watering flow",
+      "caption": "The Arduino reads the line and color sensors, drives the motors, and triggers the pump.",
+      "nodes": [
+        {
+          "id": "ir",
+          "label": "Infrared sensors",
+          "kind": "input"
+        },
+        {
+          "id": "arduino",
+          "label": "Arduino Uno",
+          "kind": "device"
+        },
+        {
+          "id": "color",
+          "label": "TCS3200 color sensor",
+          "kind": "input"
+        },
+        {
+          "id": "motors",
+          "label": "L293D + motors",
+          "kind": "output"
+        },
+        {
+          "id": "pump",
+          "label": "Water pump",
+          "kind": "output"
+        }
+      ],
+      "edges": [
+        {
+          "from": "ir",
+          "to": "arduino",
+          "label": "line position"
+        },
+        {
+          "from": "color",
+          "to": "arduino",
+          "label": "marker color"
+        },
+        {
+          "from": "arduino",
+          "to": "motors",
+          "label": "steering"
+        },
+        {
+          "from": "arduino",
+          "to": "pump",
+          "label": "spray on green"
+        }
+      ]
+    }
+  }
+]
