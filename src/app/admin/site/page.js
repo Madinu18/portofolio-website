@@ -21,22 +21,22 @@ export default async function AdminSitePage() {
     <main>
       <header className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#1bfd9c]">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">
             Homepage
           </p>
-          <h1 className="mt-2 text-3xl font-bold text-white sm:text-4xl">
+          <h1 className="mt-2 text-3xl font-bold text-[var(--text)] sm:text-4xl">
             Homepage content
           </h1>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-[#ADB7BE]">
+          <p className="mt-2 max-w-xl text-sm leading-6 text-[var(--body)]">
             Update the profile, bio, roles, and contact links shown on the
             public homepage.
           </p>
         </div>
 
-        <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-[#0e1311] px-3.5 py-2 font-mono text-xs text-[#1bfd9c]">
+        <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 font-mono text-xs text-[var(--accent)]">
           <span
             aria-hidden="true"
-            className="h-1.5 w-1.5 rounded-full bg-[#1bfd9c]"
+            className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
           />
           src/content/site.json
         </span>

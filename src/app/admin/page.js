@@ -27,15 +27,15 @@ export default async function AdminPage() {
     <main>
       <header className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#1bfd9c]">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">
             Dashboard
           </p>
-          <h1 className="mt-2 text-3xl font-bold text-white sm:text-4xl">
+          <h1 className="mt-2 text-3xl font-bold text-[var(--text)] sm:text-4xl">
             Projects
           </h1>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-[#ADB7BE]">
+          <p className="mt-2 max-w-xl text-sm leading-6 text-[var(--body)]">
             Manage case studies, cover images, and flow diagrams published from{" "}
-            <code className="rounded-md bg-white/5 px-1.5 py-0.5 text-xs text-white/80">
+            <code className="rounded-md bg-[var(--surface-2)] px-1.5 py-0.5 text-xs text-[var(--body)]">
               src/content/projects.json
             </code>
             .
@@ -44,7 +44,7 @@ export default async function AdminPage() {
 
         <Link
           href="/admin/projects/new"
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1bfd9c] px-5 py-2.5 text-sm font-bold text-[#07100b] transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-bold text-[var(--accent-ink)] transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90"
         >
           <span aria-hidden="true">+</span>
           New project
@@ -52,34 +52,34 @@ export default async function AdminPage() {
       </header>
 
       <div className="mt-6 grid gap-3 sm:grid-cols-3">
-        <div className="rounded-2xl border border-white/10 bg-[#0e1311] p-5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#ADB7BE]/70">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--body)]/70">
             Published
           </p>
-          <p className="mt-2 text-3xl font-bold text-white">
+          <p className="mt-2 text-3xl font-bold text-[var(--text)]">
             {projects.length}
           </p>
-          <p className="mt-1 text-xs text-[#ADB7BE]">
+          <p className="mt-1 text-xs text-[var(--body)]">
             project{projects.length === 1 ? "" : "s"} live
           </p>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#0e1311] p-5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#ADB7BE]/70">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--body)]/70">
             Latest year
           </p>
-          <p className="mt-2 text-3xl font-bold text-white">{latestYear}</p>
-          <p className="mt-1 text-xs text-[#ADB7BE]">most recent entry</p>
+          <p className="mt-2 text-3xl font-bold text-[var(--text)]">{latestYear}</p>
+          <p className="mt-1 text-xs text-[var(--body)]">most recent entry</p>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#0e1311] p-5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#ADB7BE]/70">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--body)]/70">
             Content source
           </p>
-          <p className="mt-2 font-mono text-sm font-semibold text-[#1bfd9c]">
+          <p className="mt-2 font-mono text-sm font-semibold text-[var(--accent)]">
             projects.json
           </p>
-          <p className="mt-1 text-xs text-[#ADB7BE]">
+          <p className="mt-1 text-xs text-[var(--body)]">
             revalidated on every save
           </p>
         </div>
@@ -95,17 +95,17 @@ export default async function AdminPage() {
       ) : null}
 
       {!loadError && projects.length === 0 ? (
-        <div className="mt-6 rounded-3xl border border-dashed border-white/15 bg-[#0e1311] px-6 py-16 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#1bfd9c]/30 bg-[#1bfd9c]/10 text-2xl font-bold text-[#1bfd9c]">
+        <div className="mt-6 rounded-3xl border border-dashed border-[var(--border)] bg-[var(--surface)] px-6 py-16 text-center">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--accent)]/30 bg-[var(--accent)]/10 text-2xl font-bold text-[var(--accent)]">
             +
           </div>
-          <h2 className="mt-5 text-lg font-bold text-white">No projects yet</h2>
-          <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-[#ADB7BE]">
+          <h2 className="mt-5 text-lg font-bold text-[var(--text)]">No projects yet</h2>
+          <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-[var(--body)]">
             Create your first case study to start building the portfolio.
           </p>
           <Link
             href="/admin/projects/new"
-            className="mt-5 inline-flex rounded-full bg-[#1bfd9c] px-5 py-2.5 text-sm font-bold text-[#07100b] transition-opacity hover:opacity-90"
+            className="mt-5 inline-flex rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-bold text-[var(--accent-ink)] transition-opacity hover:opacity-90"
           >
             Create project
           </Link>
@@ -117,29 +117,29 @@ export default async function AdminPage() {
           {projects.map((project) => (
             <li
               key={project.slug}
-              className="group flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#0e1311] p-3 transition-colors hover:border-[#1bfd9c]/30 sm:flex-row sm:items-center sm:justify-between sm:p-4"
+              className="group flex flex-col gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 transition-colors hover:border-[var(--accent)]/30 sm:flex-row sm:items-center sm:justify-between sm:p-4"
             >
               <div className="flex min-w-0 items-center gap-4">
                 <div
                   aria-hidden="true"
-                  className="h-16 w-24 shrink-0 rounded-xl border border-white/10 bg-cover bg-center"
+                  className="h-16 w-24 shrink-0 rounded-xl border border-[var(--border)] bg-cover bg-center"
                   style={{ backgroundImage: `url(${project.cover})` }}
                 />
 
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="truncate text-base font-semibold text-white">
+                    <p className="truncate text-base font-semibold text-[var(--text)]">
                       {project.title}
                     </p>
-                    <span className="rounded-full border border-[#1bfd9c]/25 bg-[#1bfd9c]/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#1bfd9c]">
+                    <span className="rounded-full border border-[var(--accent)]/25 bg-[var(--accent)]/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
                       Live
                     </span>
                   </div>
 
-                  <p className="mt-1 truncate font-mono text-[11px] text-[#1bfd9c]">
+                  <p className="mt-1 truncate font-mono text-[11px] text-[var(--accent)]">
                     /projects/{project.slug}
                   </p>
-                  <p className="mt-1 truncate text-xs text-[#ADB7BE]">
+                  <p className="mt-1 truncate text-xs text-[var(--body)]">
                     {project.role} · {project.year}
                     {project.tech?.length
                       ? ` · ${project.tech.slice(0, 3).join(", ")}`
@@ -152,13 +152,13 @@ export default async function AdminPage() {
                 <Link
                   href={`/projects/${project.slug}`}
                   target="_blank"
-                  className="rounded-full border border-white/10 px-3.5 py-1.5 text-xs font-semibold text-[#ADB7BE] transition-colors hover:border-white/30 hover:text-white"
+                  className="rounded-full border border-[var(--border)] px-3.5 py-1.5 text-xs font-semibold text-[var(--body)] transition-colors hover:border-[var(--border)] hover:text-[var(--text)]"
                 >
                   View
                 </Link>
                 <Link
                   href={`/admin/projects/${project.slug}/edit`}
-                  className="rounded-full border border-[#1bfd9c]/40 bg-[#1bfd9c]/10 px-3.5 py-1.5 text-xs font-semibold text-[#1bfd9c] transition-colors hover:bg-[#1bfd9c]/20"
+                  className="rounded-full border border-[var(--accent)]/40 bg-[var(--accent)]/10 px-3.5 py-1.5 text-xs font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent)]/20"
                 >
                   Edit
                 </Link>
