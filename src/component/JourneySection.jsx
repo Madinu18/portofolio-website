@@ -19,9 +19,24 @@ const TimelineItem = ({ item }) => (
       <p className="mt-1 text-xs text-[var(--body)]/80">{item.location}</p>
     ) : null}
 
-    <p className="mt-2 text-sm leading-6 text-[var(--body)]">
-      {item.description}
-    </p>
+    {item.expertise?.length ? (
+      <ul className="mt-3 flex list-none flex-wrap gap-1.5">
+        {item.expertise.map((skill) => (
+          <li
+            key={skill}
+            className="rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-[11px] font-medium text-[var(--body)]"
+          >
+            {skill}
+          </li>
+        ))}
+      </ul>
+    ) : null}
+
+    {item.description ? (
+      <p className="mt-2 text-sm leading-6 text-[var(--body)]">
+        {item.description}
+      </p>
+    ) : null}
   </li>
 );
 
