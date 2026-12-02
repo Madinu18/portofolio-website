@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import FlowDiagram from "@/component/FlowDiagram";
 import { readProjects } from "@/lib/projects-store";
 
-export const dynamic = "force-dynamic";
+// The admin API calls revalidatePath after every write. The interval is only a
+// safety net for content files that are edited outside the admin panel.
+export const revalidate = 60;
 
 const ARTICLE_SECTIONS = [
   { key: "overview", title: "Overview" },
@@ -14,9 +16,20 @@ const ARTICLE_SECTIONS = [
   { key: "results", title: "Results" },
 ];
 
+const OUTLINE_BUTTON =
+  "inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--body)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--text)] hover:text-[var(--text)]";
+
+const ACCENT_BUTTON =
+  "inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-bold text-[#0b0d0b] transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90";
+
 async function findProject(slug) {
   const projects = await readProjects();
   return projects.find((project) => project.slug === slug);
+}
+
+export async function generateStaticParams() {
+  const projects = await readProjects();
+  return projects.map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({ params }) {
@@ -44,10 +57,7 @@ export default async function ProjectArticlePage({ params }) {
   return (
     <main className="min-h-screen bg-[var(--bg)] text-[var(--body)]">
       <div className="mx-auto w-full max-w-4xl px-5 py-10 sm:px-8 sm:py-16">
-        <Link
-          href="/#projects"
-          className="inline-flex items-center gap-2 text-sm text-[var(--body)] transition-colors hover:text-[var(--text)]"
-        >
+        <Link href="/#projects" className={OUTLINE_BUTTON}>
           <span aria-hidden="true">←</span>
           Back to projects
         </Link>
@@ -90,11 +100,10 @@ export default async function ProjectArticlePage({ params }) {
               href={project.repo}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold transition-transform duration-300 hover:-translate-y-0.5"
+              className={ACCENT_BUTTON}
               style={{
-                borderColor: `${accent}66`,
-                backgroundColor: `${accent}14`,
-                color: accent,
+                borderColor: accent,
+                backgroundColor: accent,
               }}
             >
               View source
@@ -132,10 +141,7 @@ export default async function ProjectArticlePage({ params }) {
         <FlowDiagram diagram={project.diagram} accent={accent} />
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] pt-8">
-          <Link
-            href="/#projects"
-            className="inline-flex items-center gap-2 text-sm text-[var(--body)] transition-colors hover:text-[var(--text)]"
-          >
+          <Link href="/#projects" className={OUTLINE_BUTTON}>
             <span aria-hidden="true">←</span>
             All projects
           </Link>
@@ -143,10 +149,14 @@ export default async function ProjectArticlePage({ params }) {
             href={project.repo}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm font-semibold transition-opacity hover:opacity-80"
-            style={{ color: accent }}
+            className={ACCENT_BUTTON}
+            style={{
+              borderColor: accent,
+              backgroundColor: accent,
+            }}
           >
-            View source ↗
+            View source
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
