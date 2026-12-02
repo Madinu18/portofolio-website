@@ -1,5 +1,6 @@
 // import Image from 'next/image'
 import HeroSection from '@/component/HeroSection'
+import JourneySection from '@/component/JourneySection'
 import Navbar from '@/component/Navbar'
 import SkillsSection from '@/component/SkillsSection'
 import ProjectsSection from '@/component/ProjectsSection'
@@ -19,6 +20,7 @@ export default async function Home() {
       <Navbar site={site} />
       <div className='container flex flex-col mt-24 mx-auto px-6 py-5 md:px-12'>
         <HeroSection site={site} />
+        <JourneySection />
         <SkillsSection />
         <ProjectsSection projects={projects} />
       </div>
