@@ -75,7 +75,7 @@
     "slug": "portfolio-website",
     "title": "Portfolio Website",
     "tagline": "A personal site that presents my profile, skills, and the projects I have built.",
-    "summary": "A personal portfolio website that showcases my information, skills, and all the projects I have worked on. Built with Next.js and Tailwind CSS, with content organized into reusable sections and shared project data.",
+    "summary": "A personal portfolio website that showcases my information, skills, and all the projects I have worked on. Built with Next.js and Tailwind CSS, with reusable sections and a file-based CMS for project and homepage content.",
     "year": "2024",
     "role": "Designer & developer",
     "tech": [
@@ -87,15 +87,15 @@
     "cover": "/projects/portofolio-website.jpg",
     "accent": "#60a5fa",
     "sections": {
-      "overview": "This portfolio website presents my profile, skills, and the projects I have worked on. It is built with the Next.js App Router and styled with Tailwind CSS. The content is defined in React components and static assets, which keeps the site fast and simple to deploy.",
+      "overview": "This portfolio website presents my profile, skills, and the projects I have worked on. It is built with the Next.js App Router, styled with Tailwind CSS, and backed by a small file-based CMS: content lives in JSON files under src/content and can be edited from a password-protected admin panel.",
       "problem": "I needed one place where recruiters and collaborators could see who I am, what I work with, and what I have built. Spreading that information across a résumé and separate repositories made the projects harder to follow in context. The site also had to stay easy to update as new projects were finished.",
-      "approach": "I split the page into focused sections for the hero, skills, projects, and contact information, each as its own component. Tailwind utility classes handle the dark theme, spacing, and responsive layout, while Next.js provides routing and metadata. Project cards share one component, and the project list now comes from a single data module so a new entry only has to be added once.",
-      "howItWorks": "A visitor loads the home page and scrolls through the anchored sections. The projects section reads the shared project data and renders a card for each entry with its cover image, summary, and links. Each card and cover also points to a dedicated article page under /projects/[slug], which is statically generated from the same data at build time.",
-      "results": "The site is a live, responsive portfolio that works on both mobile and desktop. Centralizing the project data made it possible to add per-project article pages without duplicating content. It is also the base for the CMS work planned in the next phase."
+      "approach": "I split the page into focused sections for the hero, skills, projects, and contact information, each as its own component. Tailwind utility classes handle the dark and light theme, spacing, and responsive layout, while Next.js provides routing, metadata, and on-demand revalidation. Project and homepage content is stored in JSON files and managed through an admin UI, so a new entry only has to be added once and every page reads from the same source.",
+      "howItWorks": "A visitor loads the home page and scrolls through the anchored sections. The projects section reads the shared project data and renders a card for each entry with its cover image, summary, and links. Each card points to a dedicated article page under /projects/[slug]. The admin panel writes to the same JSON files through authenticated API routes and calls revalidatePath, so published changes appear without a rebuild.",
+      "results": "The site is a live, responsive portfolio that works on both mobile and desktop. Centralizing the project and site data made it possible to add per-project article pages and an admin workflow without duplicating content. The CMS covers project CRUD and homepage settings, with server-side validation and session-based authentication for every write."
     },
     "diagram": {
-      "title": "Page rendering",
-      "caption": "The App Router composes section components, which read from shared project data.",
+      "title": "Content rendering and editing",
+      "caption": "The App Router composes section components that read JSON content, while the admin API writes to the same files and revalidates the pages.",
       "nodes": [
         {
           "id": "visitor",
@@ -113,14 +113,24 @@
           "kind": "service"
         },
         {
-          "id": "project-data",
-          "label": "projects.js data",
+          "id": "content",
+          "label": "projects.json & site.json",
           "kind": "data"
         },
         {
           "id": "pages",
           "label": "Home & project articles",
           "kind": "output"
+        },
+        {
+          "id": "admin",
+          "label": "Admin panel",
+          "kind": "client"
+        },
+        {
+          "id": "admin-api",
+          "label": "Admin API (auth + validation)",
+          "kind": "service"
         }
       ],
       "edges": [
@@ -136,13 +146,23 @@
         },
         {
           "from": "sections",
-          "to": "project-data",
-          "label": "reads projects"
+          "to": "content",
+          "label": "reads content"
         },
         {
-          "from": "project-data",
+          "from": "content",
           "to": "pages",
           "label": "builds cards & articles"
+        },
+        {
+          "from": "admin",
+          "to": "admin-api",
+          "label": "edits content"
+        },
+        {
+          "from": "admin-api",
+          "to": "content",
+          "label": "writes JSON + revalidates"
         }
       ]
     }

@@ -31,13 +31,23 @@ export async function PUT(request) {
     return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
   }
 
+  let site = null;
+
   try {
-    const site = validateSite(body);
+    site = validateSite(body);
+  } catch (error) {
+    return NextResponse.json({ error: error.message }, { status: 400 });
+  }
+
+  try {
     await writeSite(site);
     revalidatePath("/");
 
     return NextResponse.json({ site });
   } catch (error) {
-    return NextResponse.json({ error: error.message }, { status: 400 });
+    return NextResponse.json(
+      { error: "Failed to save site settings.", detail: error.message },
+      { status: 500 }
+    );
   }
 }

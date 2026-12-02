@@ -1,9 +1,22 @@
-import { XMarkIcon, EnvelopeIcon, UserIcon } from "@heroicons/react/24/solid"; // Import ikon yang diperlukan
-import { useState } from "react";
+"use client";
+
+import { useEffect, useState } from "react";
+import { XMarkIcon, EnvelopeIcon, UserIcon } from "@heroicons/react/24/solid";
 
 const Modal = ({ closeModal }) => {
   const [isSuccess, setIsSuccess] = useState(false);
   const [isFailed, setIsFailed] = useState(false);
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        closeModal();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [closeModal]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -25,10 +38,8 @@ const Modal = ({ closeModal }) => {
       });
 
       if (response.ok) {
-        // Berhasil mengirim pesan, tambahkan logika atau tindakan sesuai kebutuhan Anda
         setIsSuccess(true);
       } else {
-        // Gagal mengirim pesan, tambahkan logika atau tindakan sesuai kebutuhan Anda
         setIsFailed(true);
       }
     } catch (error) {
@@ -44,68 +55,89 @@ const Modal = ({ closeModal }) => {
   };
 
   return (
-    <div className="fixed top-0 left-0 w-full h-full px-10 flex flex-col items-center justify-center bg-black bg-opacity-50 transition-opacity duration-300 ease-in-out">
-      <div className="bg-[#191A19] p-8 rounded-lg relative mx-auto w-96 transform transition-transform duration-300 ease-in-out">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-6 py-8"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) {
+          handleModalClose();
+        }
+      }}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="contact-modal-title"
+        className="relative w-full max-w-md rounded-lg border border-[var(--border)] bg-[var(--surface)] p-8 text-[var(--text)] shadow-2xl"
+      >
         <button
-          onClick={closeModal}
-          className="absolute top-4 right-4 text-gray-500 hover:text-gray-700"
+          type="button"
+          onClick={handleModalClose}
+          aria-label="Close contact form"
+          className="absolute right-4 top-4 text-[var(--body)] transition-colors hover:text-[var(--text)]"
         >
-          <XMarkIcon className="h-12 w-12" />
+          <XMarkIcon className="h-10 w-10" />
         </button>
+
         {isSuccess && (
           <>
-            <h2 className="text-2xl font-bold mb-4 text-green-500">Success</h2>
-            <p>Your message has been sent.</p>
+            <h2 className="mb-4 text-2xl font-bold text-[var(--accent)]">
+              Success
+            </h2>
+            <p className="text-[var(--body)]">Your message has been sent.</p>
           </>
         )}
+
         {isFailed && (
           <>
-            <h2 className="text-2xl font-bold mb-4 text-red-600">Failed</h2>
-            <p>Failed to send your message.</p>
+            <h2 className="mb-4 text-2xl font-bold text-red-500">Failed</h2>
+            <p className="text-[var(--body)]">Failed to send your message.</p>
           </>
         )}
+
         {!isSuccess && !isFailed && (
           <>
-            <h2 className="text-2xl font-semibold mb-4 text-white">
+            <h2
+              id="contact-modal-title"
+              className="mb-4 text-2xl font-semibold text-[var(--text)]"
+            >
               Contact Me
             </h2>
             <form onSubmit={handleSubmit}>
-              {/* Form input untuk nama, email, pesan */}
-              <div className="mb-2 relative">
-                <UserIcon className="h-6 w-6 absolute top-1/2 transform -translate-y-1/2 left-2 text-gray-400" />
+              <div className="relative mb-2">
+                <UserIcon className="absolute left-2 top-1/2 h-6 w-6 -translate-y-1/2 text-[var(--body)]" />
                 <input
                   type="text"
                   name="name"
                   required
-                  className="w-full pl-10 pr-2 py-2 border text-black rounded-2xl"
+                  className="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] py-2 pl-10 pr-2 text-[var(--text)] outline-none transition-colors placeholder:text-[var(--body)]/60 focus:border-[var(--accent)]"
                   placeholder="Name"
                 />
               </div>
 
-              <div className="mb-2 relative">
-                <EnvelopeIcon className="h-6 w-6 absolute top-1/2 transform -translate-y-1/2 left-2 text-gray-400" />
+              <div className="relative mb-2">
+                <EnvelopeIcon className="absolute left-2 top-1/2 h-6 w-6 -translate-y-1/2 text-[var(--body)]" />
                 <input
                   type="email"
                   name="email"
                   required
-                  className="w-full pl-10 pr-2 py-2 border text-black rounded-2xl"
+                  className="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] py-2 pl-10 pr-2 text-[var(--text)] outline-none transition-colors placeholder:text-[var(--body)]/60 focus:border-[var(--accent)]"
                   placeholder="Email"
                 />
               </div>
 
-              <div className="mb-4 relative">
+              <div className="relative mb-4">
                 <textarea
                   name="message"
                   rows="4"
                   required
-                  className="w-full pl-5 pr-2 py-2 border text-black rounded-2xl"
+                  className="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] py-2 pl-5 pr-2 text-[var(--text)] outline-none transition-colors placeholder:text-[var(--body)]/60 focus:border-[var(--accent)]"
                   placeholder="Message"
                 />
               </div>
 
               <button
                 type="submit"
-                className="bg-[#333] text-white p-4 m-2 rounded-xl font-bold"
+                className="m-2 rounded-xl bg-[var(--accent)] p-4 font-bold text-[#0b0d0b] transition-opacity hover:opacity-90"
               >
                 Send Message
               </button>

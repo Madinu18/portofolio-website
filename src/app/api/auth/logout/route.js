@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { ADMIN_COOKIE_NAME } from "@/lib/auth";
+import { ADMIN_COOKIE_NAME, sessionCookieOptions } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -8,9 +8,7 @@ export async function POST() {
   response.cookies.set({
     name: ADMIN_COOKIE_NAME,
     value: "",
-    httpOnly: true,
-    sameSite: "lax",
-    path: "/",
+    ...sessionCookieOptions(),
     maxAge: 0,
   });
 

@@ -4,6 +4,16 @@ const ADMIN_COOKIE_NAME = "admin_session";
 const DEFAULT_ADMIN_PASSWORD = "admin123";
 const DEFAULT_ADMIN_SECRET = "portofolio-cms-development-secret";
 
+// Keep this in sync with src/lib/auth.js. In production the admin panel must
+// not run with the development password or secret.
+function isAdminConfigured() {
+  if (process.env.NODE_ENV !== "production") {
+    return true;
+  }
+
+  return Boolean(process.env.ADMIN_PASSWORD && process.env.ADMIN_SECRET);
+}
+
 // Middleware runs on the Edge runtime, so the HMAC is computed with Web Crypto
 // instead of node:crypto. The inputs match src/lib/auth.js.
 async function createSessionToken() {
@@ -69,6 +79,20 @@ export async function middleware(request) {
     return NextResponse.next();
   }
 
+  if (!isAdminConfigured()) {
+    const message =
+      "Admin access is disabled. Set the ADMIN_PASSWORD and ADMIN_SECRET environment variables.";
+
+    if (requiresApiAuth) {
+      return NextResponse.json({ error: message }, { status: 503 });
+    }
+
+    return new NextResponse(message, {
+      status: 503,
+      headers: { "content-type": "text/plain; charset=utf-8" },
+    });
+  }
+
   const cookieValue = request.cookies.get(ADMIN_COOKIE_NAME)?.value;
   const authenticated = await isAuthenticated(cookieValue);
 
@@ -96,5 +120,6 @@ export const config = {
     "/admin/:path*",
     "/api/projects",
     "/api/projects/:path*",
+    "/api/site",
   ],
 };

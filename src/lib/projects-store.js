@@ -1,7 +1,8 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { contentFile, toWriteError } from "@/lib/content-paths";
 
-const PROJECTS_FILE = path.join(process.cwd(), "src", "content", "projects.json");
+const PROJECTS_FILE = contentFile("projects.json");
 
 export const SECTION_KEYS = [
   "overview",
@@ -57,11 +58,19 @@ export async function writeProjects(list) {
     throw new Error("writeProjects expects an array.");
   }
 
-  const tempFile = `${PROJECTS_FILE}.${process.pid}.${Date.now()}.tmp`;
+  const tempFile = `${PROJECTS_FILE}.${process.pid}.${Date.now()}.${Math.random()
+    .toString(16)
+    .slice(2)}.tmp`;
   const payload = `${JSON.stringify(list, null, 2)}\n`;
 
-  await fs.writeFile(tempFile, payload, "utf8");
-  await fs.rename(tempFile, PROJECTS_FILE);
+  try {
+    await fs.mkdir(path.dirname(PROJECTS_FILE), { recursive: true });
+    await fs.writeFile(tempFile, payload, "utf8");
+    await fs.rename(tempFile, PROJECTS_FILE);
+  } catch (error) {
+    await fs.rm(tempFile, { force: true }).catch(() => {});
+    throw toWriteError(error, "projects.json");
+  }
 }
 
 export function validateProject(input, { projects = [], currentSlug = null } = {}) {

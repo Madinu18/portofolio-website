@@ -1,7 +1,8 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { contentFile, toWriteError } from "@/lib/content-paths";
 
-const SITE_FILE = path.join(process.cwd(), "src", "content", "site.json");
+const SITE_FILE = contentFile("site.json");
 
 function asString(value) {
   return typeof value === "string" ? value.trim() : "";
@@ -45,11 +46,21 @@ export function validateSite(input) {
     throw new Error("Photo path is required.");
   }
 
-  return { name, greeting, tagline, roles, bio, photo, linkedin, github };
+  return { name, greeting, roles, tagline, bio, photo, linkedin, github };
 }
 
 export async function writeSite(site) {
-  const tmpFile = `${SITE_FILE}.tmp`;
-  await fs.writeFile(tmpFile, `${JSON.stringify(site, null, 2)}\n`, "utf8");
-  await fs.rename(tmpFile, SITE_FILE);
+  const tempFile = `${SITE_FILE}.${process.pid}.${Date.now()}.${Math.random()
+    .toString(16)
+    .slice(2)}.tmp`;
+  const payload = `${JSON.stringify(site, null, 2)}\n`;
+
+  try {
+    await fs.mkdir(path.dirname(SITE_FILE), { recursive: true });
+    await fs.writeFile(tempFile, payload, "utf8");
+    await fs.rename(tempFile, SITE_FILE);
+  } catch (error) {
+    await fs.rm(tempFile, { force: true }).catch(() => {});
+    throw toWriteError(error, "site.json");
+  }
 }
