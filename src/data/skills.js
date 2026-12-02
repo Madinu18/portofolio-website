@@ -40,3 +40,5 @@ export const skillGroups = [
     items: [{ name: "Flutter", src: "/img/brands/flutter.svg", color: "#02569B" }],
   },
 ];
+
+export const allSkills = skillGroups.flatMap((group) => group.items);

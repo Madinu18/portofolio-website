@@ -41,3 +41,47 @@ body {
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
 }
+
+@keyframes oc-marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes oc-marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.oc-marquee {
+  display: flex;
+  width: max-content;
+  gap: 0;
+  animation: oc-marquee-left 48s linear infinite;
+  will-change: transform;
+}
+
+.oc-marquee-reverse {
+  animation-name: oc-marquee-right;
+  animation-duration: 58s;
+}
+
+.oc-marquee-viewport:hover .oc-marquee,
+.oc-marquee-viewport:focus-within .oc-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oc-marquee {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+  }
+}
