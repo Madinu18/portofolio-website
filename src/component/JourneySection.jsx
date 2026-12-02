@@ -49,7 +49,7 @@ const JourneySection = () => {
         JOURNEY
       </h2>
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid items-start gap-6 md:grid-cols-2">
         <TimelineCard title="Experience" items={experience} />
         <TimelineCard title="Education" items={education} />
       </div>

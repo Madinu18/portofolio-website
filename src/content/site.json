@@ -2,13 +2,13 @@
   "name": "Muhammad Adi Nurhidayat",
   "greeting": "Hello, I'm",
   "roles": [
-    "Embedded Software Engineer",
+    "IoT & Embedded Engineer",
     "Firmware Engineer",
     "Electrical Engineer",
-    "IoT Enthusiast"
+    "Cloud & IoT Enthusiast"
   ],
-  "tagline": "Electrical Engineering graduate from Telkom University, based in Sumedang, focused on embedded software, firmware, sensor integration, and IoT systems.",
-  "bio": "Electrical Engineering graduate from Telkom University with hands-on experience building embedded, firmware, and IoT systems — from RFID smart locks to sensor-based robots.",
+  "tagline": "IoT & Embedded Engineer at Qimtronics, building firmware, Linux edge devices, and cloud-connected industrial systems.",
+  "bio": "Electrical Engineering graduate from Telkom University and currently an IoT & Embedded Engineer at Qimtronics, building embedded, firmware, and cloud-connected systems for industrial devices.",
   "photo": "/img/profile-website.png",
   "linkedin": "https://www.linkedin.com/in/madinurhidayat/",
   "github": "https://github.com/Madinu18",
