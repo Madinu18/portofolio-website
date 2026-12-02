@@ -1,60 +1,64 @@
-import React from "react";
-import { CodeBracketIcon, EyeIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
 
 const ProjectCard = ({ project }) => {
-  const { slug, title, summary, cover, repo, year } = project;
+  const { slug, title, summary, cover, repo, year, accent } = project;
   const articleUrl = `/projects/${slug}`;
+  const projectAccent = accent || "var(--accent)";
 
   return (
-    <div className="bg-[var(--surface)] border border-[var(--border)] p-3 rounded-xl">
-      <div
-        className="h-52 md:h-72 rounded-t-xl relative group"
+    <article
+      className="group/card flex h-full flex-col rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 transition-colors hover:border-[var(--project-accent)]"
+      style={{ "--project-accent": projectAccent }}
+    >
+      <Link
+        href={articleUrl}
+        aria-label={`View ${title}`}
+        className="relative block h-52 overflow-hidden rounded-t-xl md:h-72"
         style={{
           background: `url(${cover})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
       >
-        <div className="overlay items-center justify-center absolute top-0 left-0 w-full h-full bg-[#181818] bg-opacity-0 hidden group-hover:flex group-hover:bg-opacity-80 transition-all duration-500 ">
+        <span className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover/card:bg-black/10" />
+      </Link>
+
+      <div className="flex flex-1 flex-col rounded-b-xl px-4 py-6 text-[var(--text)]">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--project-accent)]">
+          {year}
+        </p>
+
+        <h3 className="mb-2 text-xl font-semibold">
           <Link
             href={articleUrl}
-            aria-label={`Read the ${title} case study`}
-            className="h-14 w-14 mr-2 border-2 relative rounded-full border-[#ADB7BE] hover:border-white group/link"
+            className="transition-colors hover:text-[var(--project-accent)]"
           >
-            <EyeIcon className="h-8 w-8 text-[#ADB7BE] absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group-hover/link:text-white" />
+            {title}
           </Link>
+        </h3>
+
+        <p className="flex-1 text-[var(--body)]">{summary}</p>
+
+        <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-4">
           <Link
             href={repo}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${title} source code on GitHub`}
-            className="h-14 w-14 mr-2 border-2 relative rounded-full border-[#ADB7BE] hover:border-white group/link"
+            className="inline-flex items-center justify-center rounded-full border border-[var(--border)] px-3.5 py-2 text-xs font-semibold text-[var(--body)] transition-colors hover:border-[var(--project-accent)] hover:text-[var(--project-accent)]"
           >
-            <CodeBracketIcon className="h-10 w-10 text-[#ADB7BE] absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group-hover/link:text-white" />
+            GitHub
+          </Link>
+
+          <Link
+            href={articleUrl}
+            className="ml-auto inline-flex items-center gap-2 rounded-full bg-[var(--project-accent)] px-4 py-2 text-xs font-bold text-[#0b0d0b] transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90"
+          >
+            Read case study <span aria-hidden="true">→</span>
           </Link>
         </div>
       </div>
-
-      <div className="text-[var(--text)] rounded-b-xl mt-3 py-6 px-4">
-        <p className="text-xs text-[var(--body)] mb-2">{year}</p>
-        <h5 className="text-xl font-semibold mb-2">
-          <Link
-            href={articleUrl}
-            className="transition-colors hover:text-[var(--accent)]"
-          >
-            {title}
-          </Link>
-        </h5>
-        <p className="text-[var(--body)]">{summary}</p>
-        <Link
-          href={articleUrl}
-          className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent)] hover:opacity-80"
-        >
-          Read case study <span aria-hidden="true">→</span>
-        </Link>
-      </div>
-    </div>
+    </article>
   );
 };
 
