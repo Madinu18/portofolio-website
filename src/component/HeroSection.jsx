@@ -12,7 +12,7 @@ const HeroSection = ({ site }) => {
     <section className="mb-10" id="home">
       <div className="grid grid-cols-1 gap-10 sm:grid-cols-12 sm:items-start">
         <div className="sm:col-span-7">
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--accent)]">
+          <p className="pt-2 text-base font-semibold uppercase tracking-[0.24em] text-[var(--accent)] sm:text-lg">
             {site?.greeting}
           </p>
 
