@@ -21,7 +21,7 @@ const ImageWithEffect = ({
 
   return (
     <div
-      className={`relative inline-block mx-4 overflow-hidden group ${border}`}
+      className={`relative inline-block mx-4 overflow-hidden group transition-shadow duration-300 ${border}`}
     >
       <div
         className="w-full h-auto overflow-hidden group"
@@ -31,7 +31,11 @@ const ImageWithEffect = ({
         onMouseOver={handleMouseOver}
         onMouseOut={handleMouseOut}
       >
-        <Link href={href} target="_blank" passHref>
+        <Link
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <Image
             src={src}
             alt={alt}

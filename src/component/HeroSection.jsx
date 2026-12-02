@@ -68,7 +68,7 @@ const HeroSection = ({ site }) => {
               height={60}
               border="rounded-full"
               color="bg-[#ffffff]"
-              gColor="var(--glow-social)"
+              gColor="var(--glow-github)"
             />
           </div>
         </div>
