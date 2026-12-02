@@ -1,14 +1,14 @@
 {
-  "name": "M Adi Nurhidayat",
+  "name": "Muhammad Adi Nurhidayat",
   "greeting": "Hello, I'm",
   "roles": [
+    "Embedded Software Engineer",
+    "Firmware Engineer",
     "Electrical Engineer",
-    "Web Developer",
-    "Sysadmin",
     "IoT Enthusiast"
   ],
-  "tagline": "Electrical engineer working across embedded systems, web applications, and Linux infrastructure — from building IoT devices to running the servers behind them.",
-  "bio": "",
+  "tagline": "Electrical Engineering graduate from Telkom University, based in Sumedang, focused on embedded software, firmware, sensor integration, and IoT systems.",
+  "bio": "I am a recent Bachelor of Electrical Engineering graduate from Telkom University, where I gained a strong foundation in electrical engineering principles and practical applications.\n\nI have worked on several projects, including a machine learning-based fall detection system, an RFID door lock prototype, a line-following robot for watering plants, an automatic sludge gate, and gas leak detection with room temperature monitoring. My skills include Arduino IDE, ESP32 microcontrollers, sensor integration and calibration, actuator control, and instrument measurement procedures.\n\nI am passionate about applying my skills in a dynamic and innovative team environment. Let's connect and discuss how I can contribute to your team's success.",
   "photo": "/img/profile-website.png",
   "linkedin": "https://www.linkedin.com/in/madinurhidayat/",
   "github": "https://github.com/Madinu18",

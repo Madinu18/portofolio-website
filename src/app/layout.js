@@ -5,7 +5,8 @@ const inter = Inter({ subsets: ['latin'] })
 
 export const metadata = {
   title: 'Portofolio - Muhammad Adi Nurhidayat',
-  description: 'This website is a portofolio of Muhammad Adi Nurhidayat',
+  description:
+    'Portfolio of Muhammad Adi Nurhidayat, an Electrical Engineering graduate focused on embedded software, firmware, and IoT systems.',
 }
 
 const themeScript = `
