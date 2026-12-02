@@ -24,7 +24,7 @@ const navLinks = [
   },
 ];
 
-const Navbar = () => {
+const Navbar = ({ site }) => {
   const [navbarOpen, setNavbarOpen] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
 
@@ -98,7 +98,7 @@ const Navbar = () => {
         </>
       ) : null}
 
-      {modalOpen && <Modal closeModal={closeModal} />}
+      {modalOpen && <Modal closeModal={closeModal} site={site} />}
     </nav>
   );
 };

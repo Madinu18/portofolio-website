@@ -1,11 +1,27 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { XMarkIcon, EnvelopeIcon, UserIcon } from "@heroicons/react/24/solid";
+import {
+  XMarkIcon,
+  EnvelopeIcon,
+  UserIcon,
+  ChatBubbleOvalLeftEllipsisIcon,
+} from "@heroicons/react/24/solid";
 
-const Modal = ({ closeModal }) => {
+const FALLBACK_WHATSAPP = "6282263036914";
+const FALLBACK_LINKEDIN = "https://www.linkedin.com/in/madinurhidayat/";
+
+const Modal = ({ closeModal, site }) => {
   const [isSuccess, setIsSuccess] = useState(false);
   const [isFailed, setIsFailed] = useState(false);
+
+  const whatsappNumber =
+    String(site?.whatsapp || FALLBACK_WHATSAPP).replace(/\D/g, "") ||
+    FALLBACK_WHATSAPP;
+  const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+    "Halo Adi, saya ingin menghubungi Anda."
+  )}`;
+  const linkedinHref = site?.linkedin || FALLBACK_LINKEDIN;
 
   useEffect(() => {
     const handleKeyDown = (event) => {
@@ -67,7 +83,7 @@ const Modal = ({ closeModal }) => {
         role="dialog"
         aria-modal="true"
         aria-labelledby="contact-modal-title"
-        className="relative w-full max-w-md rounded-lg border border-[var(--border)] bg-[var(--surface)] p-8 text-[var(--text)] shadow-2xl"
+        className="relative max-h-[90vh] w-full max-w-md overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--surface)] p-8 text-[var(--text)] shadow-2xl"
       >
         <button
           type="button"
@@ -78,71 +94,106 @@ const Modal = ({ closeModal }) => {
           <XMarkIcon className="h-10 w-10" />
         </button>
 
+        <h2
+          id="contact-modal-title"
+          className="pr-12 text-2xl font-semibold text-[var(--text)]"
+        >
+          Contact Me
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-[var(--body)]">
+          Reach me directly, or send an email below.
+        </p>
+
+        <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 text-sm font-semibold text-[#0b1f12] transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90"
+          >
+            <ChatBubbleOvalLeftEllipsisIcon className="h-5 w-5" />
+            WhatsApp
+          </a>
+          <a
+            href={linkedinHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0A66C2] px-4 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90"
+          >
+            <span className="flex h-5 w-5 items-center justify-center rounded-[3px] bg-white text-[11px] font-black leading-none text-[#0A66C2]">
+              in
+            </span>
+            LinkedIn
+          </a>
+        </div>
+
+        <div className="my-5 flex items-center gap-3">
+          <span className="h-px flex-1 bg-[var(--border)]" />
+          <span className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--body)]">
+            or send an email
+          </span>
+          <span className="h-px flex-1 bg-[var(--border)]" />
+        </div>
+
         {isSuccess && (
-          <>
-            <h2 className="mb-4 text-2xl font-bold text-[var(--accent)]">
-              Success
-            </h2>
-            <p className="text-[var(--body)]">Your message has been sent.</p>
-          </>
+          <div role="status">
+            <h3 className="text-xl font-bold text-[var(--accent)]">Success</h3>
+            <p className="mt-2 text-sm text-[var(--body)]">
+              Your message has been sent.
+            </p>
+          </div>
         )}
 
         {isFailed && (
-          <>
-            <h2 className="mb-4 text-2xl font-bold text-red-500">Failed</h2>
-            <p className="text-[var(--body)]">Failed to send your message.</p>
-          </>
+          <div role="alert">
+            <h3 className="text-xl font-bold text-red-500">Failed</h3>
+            <p className="mt-2 text-sm text-[var(--body)]">
+              Failed to send your message.
+            </p>
+          </div>
         )}
 
         {!isSuccess && !isFailed && (
-          <>
-            <h2
-              id="contact-modal-title"
-              className="mb-4 text-2xl font-semibold text-[var(--text)]"
+          <form onSubmit={handleSubmit}>
+            <div className="mb-2 relative">
+              <UserIcon className="absolute left-2 top-1/2 h-6 w-6 -translate-y-1/2 text-[var(--body)]" />
+              <input
+                type="text"
+                name="name"
+                required
+                className="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] py-2 pl-10 pr-2 text-[var(--text)] outline-none transition-colors placeholder:text-[var(--body)]/60 focus:border-[var(--accent)]"
+                placeholder="Name"
+              />
+            </div>
+
+            <div className="mb-2 relative">
+              <EnvelopeIcon className="absolute left-2 top-1/2 h-6 w-6 -translate-y-1/2 text-[var(--body)]" />
+              <input
+                type="email"
+                name="email"
+                required
+                className="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] py-2 pl-10 pr-2 text-[var(--text)] outline-none transition-colors placeholder:text-[var(--body)]/60 focus:border-[var(--accent)]"
+                placeholder="Email"
+              />
+            </div>
+
+            <div className="mb-4 relative">
+              <textarea
+                name="message"
+                rows="4"
+                required
+                className="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] py-2 pl-5 pr-2 text-[var(--text)] outline-none transition-colors placeholder:text-[var(--body)]/60 focus:border-[var(--accent)]"
+                placeholder="Message"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="w-full rounded-xl bg-[var(--accent)] p-3 font-bold text-[#0b0d0b] transition-opacity hover:opacity-90"
             >
-              Contact Me
-            </h2>
-            <form onSubmit={handleSubmit}>
-              <div className="relative mb-2">
-                <UserIcon className="absolute left-2 top-1/2 h-6 w-6 -translate-y-1/2 text-[var(--body)]" />
-                <input
-                  type="text"
-                  name="name"
-                  required
-                  className="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] py-2 pl-10 pr-2 text-[var(--text)] outline-none transition-colors placeholder:text-[var(--body)]/60 focus:border-[var(--accent)]"
-                  placeholder="Name"
-                />
-              </div>
-
-              <div className="relative mb-2">
-                <EnvelopeIcon className="absolute left-2 top-1/2 h-6 w-6 -translate-y-1/2 text-[var(--body)]" />
-                <input
-                  type="email"
-                  name="email"
-                  required
-                  className="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] py-2 pl-10 pr-2 text-[var(--text)] outline-none transition-colors placeholder:text-[var(--body)]/60 focus:border-[var(--accent)]"
-                  placeholder="Email"
-                />
-              </div>
-
-              <div className="relative mb-4">
-                <textarea
-                  name="message"
-                  rows="4"
-                  required
-                  className="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] py-2 pl-5 pr-2 text-[var(--text)] outline-none transition-colors placeholder:text-[var(--body)]/60 focus:border-[var(--accent)]"
-                  placeholder="Message"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="m-2 rounded-xl bg-[var(--accent)] p-4 font-bold text-[#0b0d0b] transition-opacity hover:opacity-90"
-              >
-                Send Message
-              </button>
-            </form>
-          </>
+              Send Message
+            </button>
+          </form>
         )}
       </div>
     </div>

@@ -29,6 +29,7 @@ export default function SiteForm({ site }) {
     photo: site?.photo || "",
     linkedin: site?.linkedin || "",
     github: site?.github || "",
+    whatsapp: site?.whatsapp || "",
   });
   const [status, setStatus] = useState(null);
   const [saving, setSaving] = useState(false);
@@ -145,6 +146,17 @@ export default function SiteForm({ site }) {
           className={INPUT_CLASS}
           value={form.github}
           onChange={update("github")}
+        />
+      </Field>
+
+      <Field
+        label="WhatsApp number"
+        hint="Digits with country code, e.g. 6282263036914. Used by the Contact Me button."
+      >
+        <input
+          className={INPUT_CLASS}
+          value={form.whatsapp}
+          onChange={update("whatsapp")}
         />
       </Field>
 

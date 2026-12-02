@@ -25,6 +25,7 @@ export function validateSite(input) {
   const photo = asString(input.photo);
   const linkedin = asString(input.linkedin);
   const github = asString(input.github);
+  const whatsapp = asString(input.whatsapp);
 
   const roles = Array.isArray(input.roles)
     ? input.roles.map(asString).filter(Boolean)
@@ -46,7 +47,17 @@ export function validateSite(input) {
     throw new Error("Photo path is required.");
   }
 
-  return { name, greeting, roles, tagline, bio, photo, linkedin, github };
+  return {
+    name,
+    greeting,
+    roles,
+    tagline,
+    bio,
+    photo,
+    linkedin,
+    github,
+    whatsapp,
+  };
 }
 
 export async function writeSite(site) {

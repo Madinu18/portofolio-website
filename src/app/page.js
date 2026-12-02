@@ -16,7 +16,7 @@ export default async function Home() {
 
   return (
     <main className='flex min-h-screen flex-col bg-[var(--bg)]'>
-      <Navbar />
+      <Navbar site={site} />
       <div className='container flex flex-col mt-24 mx-auto px-6 py-5 md:px-12'>
         <HeroSection site={site} />
         <SkillsSection />
