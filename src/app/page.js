@@ -2,6 +2,7 @@
 import HeroSection from '@/component/HeroSection'
 import JourneySection from '@/component/JourneySection'
 import Navbar from '@/component/Navbar'
+import PublicationsSection from '@/component/PublicationsSection'
 import SkillsSection from '@/component/SkillsSection'
 import ProjectsSection from '@/component/ProjectsSection'
 import Footer from '@/component/Footer'
@@ -21,6 +22,7 @@ export default async function Home() {
       <div className='container flex flex-col mt-24 mx-auto px-6 py-5 md:px-12'>
         <HeroSection site={site} />
         <JourneySection />
+        <PublicationsSection />
         <SkillsSection />
         <ProjectsSection projects={projects} />
       </div>

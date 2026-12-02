@@ -19,6 +19,10 @@ const navLinks = [
     path: "#journey",
   },
   {
+    title: "Papers",
+    path: "#papers",
+  },
+  {
     title: "Skills",
     path: "#skills",
   },
