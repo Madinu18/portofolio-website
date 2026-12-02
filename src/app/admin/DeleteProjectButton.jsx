@@ -43,7 +43,7 @@ export default function DeleteProjectButton({ slug, title }) {
         type="button"
         onClick={handleDelete}
         disabled={loading}
-        className="rounded-full border border-red-500/40 px-3.5 py-1.5 text-xs font-semibold text-red-300 transition-colors hover:border-red-400 hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-60"
+        className="rounded-full border border-red-500/30 px-3.5 py-1.5 text-xs font-semibold text-red-300/90 transition-colors hover:border-red-400/60 hover:bg-red-500/10 hover:text-red-300 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {loading ? "Deleting…" : "Delete"}
       </button>

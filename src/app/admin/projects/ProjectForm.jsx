@@ -22,7 +22,7 @@ const NODE_KINDS = [
 ];
 
 const INPUT_CLASS =
-  "mt-2 w-full rounded-lg border border-white/10 bg-[#191A19] px-3 py-2.5 text-sm text-white outline-none transition-colors placeholder:text-[#ADB7BE]/40 focus:border-[#1bfd9c]";
+  "mt-2 w-full rounded-xl border border-white/10 bg-[#080b09] px-3.5 py-2.5 text-sm text-white outline-none transition-colors placeholder:text-[#ADB7BE]/35 focus:border-[#1bfd9c]/70/70 focus:ring-2 focus:ring-[#1bfd9c]/10";
 
 const EMPTY_NODE = { id: "", label: "", kind: "client" };
 const EMPTY_EDGE = { from: "", to: "", label: "" };
@@ -30,7 +30,7 @@ const EMPTY_EDGE = { from: "", to: "", label: "" };
 function Field({ label, hint, children }) {
   return (
     <label className="block">
-      <span className="text-sm font-medium text-white">{label}</span>
+      <span className="text-sm font-medium text-white/90">{label}</span>
       {hint ? (
         <span className="mt-0.5 block text-xs text-[#ADB7BE]/70">{hint}</span>
       ) : null}
@@ -206,11 +206,11 @@ export default function ProjectForm({ initialProject = null }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mt-8 space-y-8">
+    <form onSubmit={handleSubmit} className="mt-6 space-y-5">
       {success ? (
         <div
           role="status"
-          className="rounded-2xl border border-[#1bfd9c]/40 bg-[#1bfd9c]/10 p-4 sm:p-5"
+          className="rounded-2xl border border-[#1bfd9c]/30 bg-[#1bfd9c]/10 p-4 sm:p-5"
         >
           <p className="text-sm font-semibold text-[#1bfd9c]">
             Project saved successfully.
@@ -225,7 +225,7 @@ export default function ProjectForm({ initialProject = null }) {
           <div className="mt-3 flex flex-wrap gap-2">
             <Link
               href="/admin"
-              className="rounded-full bg-[#1bfd9c] px-4 py-2 text-xs font-semibold text-[#191A19] transition-opacity hover:opacity-90"
+              className="rounded-full bg-[#1bfd9c] px-4 py-2 text-xs font-semibold text-[#07100b] transition-opacity hover:opacity-90"
             >
               ← Back to admin
             </Link>
@@ -256,7 +256,7 @@ export default function ProjectForm({ initialProject = null }) {
         </div>
       ) : null}
 
-      <section className="rounded-2xl border border-white/10 bg-[#161617] p-4 sm:p-6">
+      <section className="rounded-3xl border border-white/10 bg-[#0e1311] p-5 sm:p-7">
         <h2 className="text-lg font-bold text-white">Basics</h2>
         <p className="mt-1 text-sm text-[#ADB7BE]">
           Identity and summary used on cards, metadata, and the article header.
@@ -376,13 +376,13 @@ export default function ProjectForm({ initialProject = null }) {
                 type="color"
                 value={/^#[0-9a-fA-F]{6}$/.test(form.accent) ? form.accent : "#1bfd9c"}
                 onChange={(event) => updateField("accent", event.target.value)}
-                className="h-10 w-12 cursor-pointer rounded-lg border border-white/10 bg-[#191A19] p-1"
+                className="h-10 w-12 cursor-pointer rounded-lg border border-white/10 bg-[#080b09] p-1"
               />
               <input
                 type="text"
                 value={form.accent}
                 onChange={(event) => updateField("accent", event.target.value)}
-                className="w-full rounded-lg border border-white/10 bg-[#191A19] px-3 py-2.5 font-mono text-sm text-white outline-none transition-colors focus:border-[#1bfd9c]"
+                className="w-full rounded-lg border border-white/10 bg-[#080b09] px-3 py-2.5 font-mono text-sm text-white outline-none transition-colors focus:border-[#1bfd9c]/70"
                 placeholder="#1bfd9c"
               />
             </div>
@@ -390,7 +390,7 @@ export default function ProjectForm({ initialProject = null }) {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-white/10 bg-[#161617] p-4 sm:p-6">
+      <section className="rounded-3xl border border-white/10 bg-[#0e1311] p-5 sm:p-7">
         <h2 className="text-lg font-bold text-white">Sections</h2>
         <p className="mt-1 text-sm text-[#ADB7BE]">
           The five article sections shown on the project page.
@@ -411,7 +411,7 @@ export default function ProjectForm({ initialProject = null }) {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-white/10 bg-[#161617] p-4 sm:p-6">
+      <section className="rounded-3xl border border-white/10 bg-[#0e1311] p-5 sm:p-7">
         <h2 className="text-lg font-bold text-white">Flow diagram</h2>
         <p className="mt-1 text-sm text-[#ADB7BE]">
           Nodes are rendered as cards; edges describe the outgoing steps from
@@ -454,7 +454,7 @@ export default function ProjectForm({ initialProject = null }) {
             <button
               type="button"
               onClick={() => addDiagramItem("nodes", EMPTY_NODE)}
-              className="rounded-full border border-[#1bfd9c]/50 bg-[#1bfd9c]/10 px-3 py-1.5 text-xs font-semibold text-[#1bfd9c] transition-colors hover:bg-[#1bfd9c]/20"
+              className="rounded-full border border-[#1bfd9c]/40 bg-[#1bfd9c]/10 px-3.5 py-1.5 text-xs font-semibold text-[#1bfd9c] transition-colors hover:bg-[#1bfd9c]/20"
             >
               + Add node
             </button>
@@ -464,7 +464,7 @@ export default function ProjectForm({ initialProject = null }) {
             {form.diagram.nodes.map((node, index) => (
               <div
                 key={`node-${index}`}
-                className="grid gap-2 rounded-xl border border-white/5 bg-[#191A19] p-3 sm:grid-cols-[1fr,1.5fr,0.9fr,auto]"
+                className="grid gap-2 rounded-xl border border-white/10 bg-[#080b09] p-3 sm:grid-cols-[1fr,1.5fr,0.9fr,auto]"
               >
                 <input
                   type="text"
@@ -473,7 +473,7 @@ export default function ProjectForm({ initialProject = null }) {
                     updateDiagramItem("nodes", index, "id", event.target.value)
                   }
                   aria-label={`Node ${index + 1} id`}
-                  className="rounded-lg border border-white/10 bg-[#161617] px-3 py-2 font-mono text-xs text-white outline-none focus:border-[#1bfd9c]"
+                  className="rounded-lg border border-white/10 bg-[#0e1311] px-3 py-2 font-mono text-xs text-white outline-none focus:border-[#1bfd9c]/70"
                   placeholder="id"
                 />
                 <input
@@ -488,7 +488,7 @@ export default function ProjectForm({ initialProject = null }) {
                     )
                   }
                   aria-label={`Node ${index + 1} label`}
-                  className="rounded-lg border border-white/10 bg-[#161617] px-3 py-2 text-sm text-white outline-none focus:border-[#1bfd9c]"
+                  className="rounded-lg border border-white/10 bg-[#0e1311] px-3 py-2 text-sm text-white outline-none focus:border-[#1bfd9c]/70"
                   placeholder="Label"
                 />
                 <select
@@ -497,7 +497,7 @@ export default function ProjectForm({ initialProject = null }) {
                     updateDiagramItem("nodes", index, "kind", event.target.value)
                   }
                   aria-label={`Node ${index + 1} kind`}
-                  className="rounded-lg border border-white/10 bg-[#161617] px-3 py-2 text-sm text-white outline-none focus:border-[#1bfd9c]"
+                  className="rounded-lg border border-white/10 bg-[#0e1311] px-3 py-2 text-sm text-white outline-none focus:border-[#1bfd9c]/70"
                 >
                   {NODE_KINDS.map((kind) => (
                     <option key={kind} value={kind}>
@@ -525,7 +525,7 @@ export default function ProjectForm({ initialProject = null }) {
             <button
               type="button"
               onClick={() => addDiagramItem("edges", EMPTY_EDGE)}
-              className="rounded-full border border-[#1bfd9c]/50 bg-[#1bfd9c]/10 px-3 py-1.5 text-xs font-semibold text-[#1bfd9c] transition-colors hover:bg-[#1bfd9c]/20"
+              className="rounded-full border border-[#1bfd9c]/40 bg-[#1bfd9c]/10 px-3.5 py-1.5 text-xs font-semibold text-[#1bfd9c] transition-colors hover:bg-[#1bfd9c]/20"
             >
               + Add edge
             </button>
@@ -545,7 +545,7 @@ export default function ProjectForm({ initialProject = null }) {
             {form.diagram.edges.map((edge, index) => (
               <div
                 key={`edge-${index}`}
-                className="grid gap-2 rounded-xl border border-white/5 bg-[#191A19] p-3 sm:grid-cols-[1fr,1fr,1.5fr,auto]"
+                className="grid gap-2 rounded-xl border border-white/10 bg-[#080b09] p-3 sm:grid-cols-[1fr,1fr,1.5fr,auto]"
               >
                 <input
                   type="text"
@@ -555,7 +555,7 @@ export default function ProjectForm({ initialProject = null }) {
                     updateDiagramItem("edges", index, "from", event.target.value)
                   }
                   aria-label={`Edge ${index + 1} from`}
-                  className="rounded-lg border border-white/10 bg-[#161617] px-3 py-2 font-mono text-xs text-white outline-none focus:border-[#1bfd9c]"
+                  className="rounded-lg border border-white/10 bg-[#0e1311] px-3 py-2 font-mono text-xs text-white outline-none focus:border-[#1bfd9c]/70"
                   placeholder="from node id"
                 />
                 <input
@@ -566,7 +566,7 @@ export default function ProjectForm({ initialProject = null }) {
                     updateDiagramItem("edges", index, "to", event.target.value)
                   }
                   aria-label={`Edge ${index + 1} to`}
-                  className="rounded-lg border border-white/10 bg-[#161617] px-3 py-2 font-mono text-xs text-white outline-none focus:border-[#1bfd9c]"
+                  className="rounded-lg border border-white/10 bg-[#0e1311] px-3 py-2 font-mono text-xs text-white outline-none focus:border-[#1bfd9c]/70"
                   placeholder="to node id"
                 />
                 <input
@@ -581,7 +581,7 @@ export default function ProjectForm({ initialProject = null }) {
                     )
                   }
                   aria-label={`Edge ${index + 1} label`}
-                  className="rounded-lg border border-white/10 bg-[#161617] px-3 py-2 text-sm text-white outline-none focus:border-[#1bfd9c]"
+                  className="rounded-lg border border-white/10 bg-[#0e1311] px-3 py-2 text-sm text-white outline-none focus:border-[#1bfd9c]/70"
                   placeholder="Label"
                 />
                 <button
@@ -597,20 +597,23 @@ export default function ProjectForm({ initialProject = null }) {
         </div>
       </section>
 
-      <div className="flex flex-wrap items-center gap-3 border-t border-white/10 pt-6">
+      <div className="sticky bottom-3 z-10 flex flex-wrap items-center gap-3 rounded-2xl border border-white/10 bg-[#0e1311]/95 p-3 backdrop-blur">
         <button
           type="submit"
           disabled={saving}
-          className="rounded-full bg-[#1bfd9c] px-6 py-2.5 text-sm font-semibold text-[#191A19] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+          className="rounded-full bg-[#1bfd9c] px-5 py-2.5 text-sm font-bold text-[#07100b] transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {saving ? "Saving…" : isEditing ? "Save changes" : "Create project"}
         </button>
         <Link
           href="/admin"
-          className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-[#ADB7BE] transition-colors hover:border-white/40 hover:text-white"
+          className="rounded-full border border-white/10 px-4 py-2.5 text-sm font-semibold text-[#ADB7BE] transition-colors hover:border-white/30 hover:text-white"
         >
           Cancel
         </Link>
+        <p className="text-xs text-[#ADB7BE]/70">
+          Changes are published immediately.
+        </p>
       </div>
     </form>
   );

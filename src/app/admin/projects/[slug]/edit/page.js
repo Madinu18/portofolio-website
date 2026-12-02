@@ -19,26 +19,28 @@ export default async function EditProjectPage({ params }) {
 
   return (
     <main>
-      <Link
-        href="/admin"
-        className="inline-flex items-center gap-2 text-sm text-[#ADB7BE] transition-colors hover:text-white"
-      >
-        <span aria-hidden="true">←</span>
-        Back to projects
-      </Link>
+      <header className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#1bfd9c]">
+            Projects
+          </p>
+          <h1 className="mt-2 text-3xl font-bold text-white sm:text-4xl">
+            Edit project
+          </h1>
+          <p className="mt-2 max-w-xl text-sm leading-6 text-[#ADB7BE]">
+            Editing{" "}
+            <span className="font-mono text-[#1bfd9c]">/{project.slug}</span>.
+            Saving revalidates the homepage and this article.
+          </p>
+        </div>
 
-      <header className="mt-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#1bfd9c]">
-          Admin
-        </p>
-        <h1 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
-          Edit project
-        </h1>
-        <p className="mt-2 text-sm text-[#ADB7BE]">
-          Editing{" "}
-          <span className="font-mono text-white/80">/{project.slug}</span>. Saving
-          will revalidate the home page and this project article.
-        </p>
+        <Link
+          href={`/projects/${project.slug}`}
+          target="_blank"
+          className="inline-flex w-fit items-center gap-2 rounded-full border border-white/10 px-4 py-2.5 text-sm font-semibold text-[#ADB7BE] transition-colors hover:border-white/30 hover:text-white"
+        >
+          View article ↗
+        </Link>
       </header>
 
       <ProjectForm initialProject={project} />
