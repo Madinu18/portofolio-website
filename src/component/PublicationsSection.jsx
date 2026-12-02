@@ -66,6 +66,11 @@ const PublicationsSection = () => {
                   <span className="font-mono text-[11px] text-[var(--body)]/80">
                     {patent.number}
                   </span>
+                  {patent.announcement ? (
+                    <span className="text-[11px] text-[var(--body)]/80">
+                      · {patent.announcement}
+                    </span>
+                  ) : null}
                   <span className="text-[11px] text-[var(--body)]/80">
                     · {patent.year}
                   </span>
@@ -80,6 +85,17 @@ const PublicationsSection = () => {
                 <p className="mt-2 text-xs leading-5 text-[var(--body)]">
                   {patent.description}
                 </p>
+
+                {patent.url ? (
+                  <a
+                    href={patent.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] transition-opacity hover:opacity-80"
+                  >
+                    View patent <span aria-hidden="true">↗</span>
+                  </a>
+                ) : null}
               </div>
             ))}
           </div>
