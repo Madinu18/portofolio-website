@@ -1,14 +1,14 @@
 export const experience = [
   {
     period: "Sep 2024 — Present",
-    role: "IoT & Embedded Engineer",
+    role: "Full Stack Engineer",
     organization: "Qimtronics · Bandung, Indonesia",
     expertise: [
-      "Embedded firmware",
-      "IoT gateways",
-      "Linux edge devices",
-      "MQTT",
-      "Cloud integration",
+      "Embedded systems",
+      "Web frontend",
+      "Backend & APIs",
+      "Mobile apps",
+      "IoT & cloud",
     ],
   },
   {

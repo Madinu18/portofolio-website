@@ -2,13 +2,13 @@
   "name": "Muhammad Adi Nurhidayat",
   "greeting": "Hello, I'm",
   "roles": [
+    "Full Stack Engineer",
     "IoT & Embedded Engineer",
     "Firmware Engineer",
-    "Electrical Engineer",
     "Cloud & IoT Enthusiast"
   ],
-  "tagline": "IoT & Embedded Engineer at Qimtronics, building firmware, Linux edge devices, and cloud-connected industrial systems.",
-  "bio": "Electrical Engineering graduate from Telkom University and currently an IoT & Embedded Engineer at Qimtronics, building embedded, firmware, and cloud-connected systems for industrial devices.",
+  "tagline": "Full Stack Engineer at Qimtronics, building embedded firmware, web dashboards, backend services, and mobile apps for IoT products.",
+  "bio": "Electrical Engineering graduate from Telkom University and currently a Full Stack Engineer at Qimtronics, working across embedded firmware, web, backend, and mobile applications for IoT products.",
   "photo": "/img/profile-website.png",
   "linkedin": "https://www.linkedin.com/in/madinurhidayat/",
   "github": "https://github.com/Madinu18",
