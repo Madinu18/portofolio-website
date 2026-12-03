@@ -1,5 +1,111 @@
 [
   {
+    "slug": "input-leap-fork",
+    "title": "Input Leap Fork: Native Cross-Device Workflow",
+    "tagline": "A fork of Input Leap that adds low-latency input, cross-device file transfer, screenshot sharing, and a modern Qt interface.",
+    "summary": "I forked Input Leap, an open-source keyboard and mouse sharing tool, to make cross-device work feel native. The fork adds an encrypted UDP fast path for mouse motion, drag-and-drop file transfer, screenshot transfer, PNG clipboard support, a modern Qt theme, and reliability fixes across Linux, Windows, and macOS.",
+    "year": "2026",
+    "role": "Fork maintainer & systems developer",
+    "tech": [
+      "C++",
+      "Qt",
+      "X11",
+      "Wayland/libei",
+      "Windows API",
+      "macOS Cocoa",
+      "AES-128-GCM",
+      "CMake"
+    ],
+    "repo": "https://github.com/Madinu18/input-leap",
+    "cover": "/projects/input-leap/transfer-overlay.png",
+    "accent": "#2f6fed",
+    "sections": {
+      "overview": "Input Leap is an open-source keyboard and mouse sharing tool, a community fork of Barrier. On December 3, 2026 I forked it to make cross-device work feel native instead of feeling like remote control: lower input latency, reliable clipboard images, drag-and-drop file transfer, and screenshots that follow the pointer. The fork builds on the upstream 3.0.3 tree while keeping the existing server/client compatibility.\n\n![Input Leap fork: main window, settings, and about](/projects/input-leap/overview.gif)",
+      "problem": "Upstream Input Leap already shares a keyboard and mouse well, but everyday work still had friction. Mouse motion could stutter over Wi-Fi because every movement travelled over TCP, and a delayed segment could hold up the next movement. Image clipboards often failed between platforms. Moving a file meant opening another transfer tool, and a screenshot taken on a client stayed on that client. The Qt interface also looked dated, and the Windows service path could leave the GUI disconnected.",
+      "approach": "Rather than rewrite the core, I extended the existing protocol and platform layers. Mouse motion gets a coalescing layer and, when both peers support it, an encrypted UDP fast path negotiated through the FSTP option. The reliable TLS/TCP channel remains responsible for keys, buttons, clipboard data, file metadata, screenshot chunks, and fallback. Cross-device features reuse that same control channel: files stream in chunks with size verification, screenshots arrive as PNG chunks, and platform-specific overlays expose the edge drop zone on X11, Windows, and macOS. The GUI was restyled with a Qt stylesheet and the Windows service path was made more resilient.\n\n![Input Leap fork architecture](/projects/input-leap/architecture.png)",
+      "howItWorks": "On the server, input is captured and routed by screen. Small motion messages are coalesced and sent over UDP when the fast path is active; the client does not acknowledge them because the next position supersedes the previous one. A file drag maps a glowing edge line on every screen that faces another machine. Dropping on the line streams the file to the receiver, which writes a .part file, verifies the final size, and renames it into Downloads. Screenshots follow the pointer: a capable client advertises SSUP, captures locally, and streams the PNG back; the server stores it in a self-pruning cache. If UDP or the new options are unavailable, everything falls back to the original TCP path.\n\n![Cross-device transfer overlay: glowing edge line and progress window](/projects/input-leap/transfer-overlay.png)",
+      "results": "The fork now includes cross-device file transfer and screenshots, the low-latency motion path, a modern dark Qt theme, PNG clipboard support on Windows, and stability fixes for clipboard ownership, cursor visibility, and the Windows service. Unit tests cover the file-transfer state machine, screenshot chunks and store, fast-path argument parsing, and X11 overlay behaviour. The screenshots below show the theme and settings on Linux; the same codebase builds for Windows and macOS.\n\n![Input Leap main window](/projects/input-leap/gui-main.png)\n\n![Input Leap settings](/projects/input-leap/settings.png)\n\n![Input Leap about dialog](/projects/input-leap/about.png)"
+    },
+    "diagram": {
+      "title": "Control and transfer path",
+      "caption": "TLS/TCP carries reliable traffic, mouse motion can take the encrypted UDP fast path, and platform overlays handle file drops and progress.",
+      "nodes": [
+        {
+          "id": "server",
+          "label": "Server (input capture)",
+          "kind": "service"
+        },
+        {
+          "id": "client",
+          "label": "Client (input injection)",
+          "kind": "client"
+        },
+        {
+          "id": "tcp",
+          "label": "TLS/TCP control",
+          "kind": "data"
+        },
+        {
+          "id": "udp",
+          "label": "Encrypted UDP fast path",
+          "kind": "service"
+        },
+        {
+          "id": "overlay",
+          "label": "Edge line + progress UI",
+          "kind": "output"
+        },
+        {
+          "id": "storage",
+          "label": "Downloads / screenshot cache",
+          "kind": "data"
+        }
+      ],
+      "edges": [
+        {
+          "from": "server",
+          "to": "tcp",
+          "label": "input, clipboard, files"
+        },
+        {
+          "from": "client",
+          "to": "tcp",
+          "label": "heartbeat, screenshots"
+        },
+        {
+          "from": "server",
+          "to": "udp",
+          "label": "latest motion"
+        },
+        {
+          "from": "client",
+          "to": "udp",
+          "label": "heartbeat"
+        },
+        {
+          "from": "tcp",
+          "to": "overlay",
+          "label": "transfer metadata"
+        },
+        {
+          "from": "client",
+          "to": "overlay",
+          "label": "drop / capture"
+        },
+        {
+          "from": "overlay",
+          "to": "storage",
+          "label": "safe write / prune"
+        },
+        {
+          "from": "udp",
+          "to": "client",
+          "label": "apply position"
+        }
+      ]
+    }
+  },
+  {
     "slug": "real-time-chat-website",
     "title": "Real-Time Chat Website",
     "tagline": "A live chat app for one-to-one and group conversations, backed by Firebase.",

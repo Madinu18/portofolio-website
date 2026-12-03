@@ -22,6 +22,56 @@ const OUTLINE_BUTTON =
 const ACCENT_BUTTON =
   "inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-bold text-[#0b0d0b] transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90";
 
+const IMAGE_PATTERN = /^!\[([^\]]*)\]\(([^)\s]+)\)$/;
+
+function SectionBody({ text }) {
+  const blocks = text.split(/\n{2,}/).filter((block) => block.trim());
+
+  return (
+    <div className="mt-3 space-y-4">
+      {blocks.map((block, index) => {
+        const match = block.trim().match(IMAGE_PATTERN);
+
+        if (match) {
+          const [, alt, src] = match;
+
+          return (
+            <figure
+              key={`${src}-${index}`}
+              className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]"
+            >
+              <div className="flex justify-center bg-[#0b0f14] p-3 sm:p-4">
+                <Image
+                  src={src}
+                  alt={alt}
+                  width={1600}
+                  height={1080}
+                  unoptimized
+                  className="h-auto max-h-[560px] w-auto max-w-full rounded-lg"
+                />
+              </div>
+              {alt ? (
+                <figcaption className="border-t border-[var(--border)] px-4 py-2.5 text-xs text-[var(--body)]">
+                  {alt}
+                </figcaption>
+              ) : null}
+            </figure>
+          );
+        }
+
+        return (
+          <p
+            key={`text-${index}`}
+            className="text-base leading-relaxed text-[var(--body)]"
+          >
+            {block}
+          </p>
+        );
+      })}
+    </div>
+  );
+}
+
 async function findProject(slug) {
   const projects = await readProjects();
   return projects.find((project) => project.slug === slug);
@@ -131,9 +181,7 @@ export default async function ProjectArticlePage({ params }) {
               <h2 className="text-xl font-bold text-[var(--text)] sm:text-2xl">
                 {title}
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-[var(--body)]">
-                {project.sections[key]}
-              </p>
+              <SectionBody text={project.sections[key]} />
             </section>
           ))}
         </article>
