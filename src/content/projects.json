@@ -1,5 +1,107 @@
 [
   {
+    "slug": "ssh-vault",
+    "title": "SSH Vault: Encrypted SSH Client and WireGuard Manager for Android",
+    "tagline": "An Android app that keeps SSH keys, server profiles and WireGuard tunnels encrypted on device, with a terminal, SFTP, port forwarding and remote Herdr agent chat.",
+    "summary": "SSH Vault is an Android SSH client and WireGuard VPN manager built with Flutter. Server credentials, private keys, passphrases, host fingerprints and tunnel configurations stay in Android Keystore-backed storage behind a PIN-locked vault, while the app provides an interactive terminal, SFTP, port forwarding, network diagnostics, profiles and Herdr agent sessions over SSH.",
+    "year": "2026",
+    "role": "Android developer & Flutter engineer",
+    "tech": [
+      "Flutter",
+      "Dart",
+      "Android",
+      "dartssh2",
+      "xterm",
+      "WireGuard",
+      "Android Keystore",
+      "flutter_bloc",
+      "SFTP"
+    ],
+    "repo": "https://github.com/Madinu18/terminal",
+    "cover": "/projects/ssh-vault/home.png",
+    "accent": "#7c8cff",
+    "sections": {
+      "overview": "SSH Vault is an Android SSH client and WireGuard VPN manager. It keeps server profiles, SSH keys, passwords and WireGuard configurations encrypted on the device, and lets you open a terminal, transfer files and reach private networks without installing a separate VPN app. The interface groups servers and tunnels into profiles, exposes quick actions for connecting, ping, traceroute and Herdr, and supports light/dark themes plus English and Indonesian. The screenshots in this case study are taken on an Android tablet, and the same app runs on Android phones.",
+      "problem": "Server access on a phone is usually spread across several tools: a terminal app for SSH, a separate VPN app for WireGuard, and config files copied through chat or cloud storage. SSH private keys, passwords and tunnel configs are easy to leave in plain preferences, while expiring sessions or a lost device make that exposure worse. I wanted one Android app where sensitive material stays encrypted at rest, is locked behind a PIN with optional biometrics, and still makes common tasks fast: connect to a host, open a shell, move a file, forward a port, run a network check or bring up a WireGuard tunnel.",
+      "approach": "I built the app in Flutter with BLoC/Cubit and kept every sensitive value behind a single SecureStore wrapper around flutter_secure_storage, so secrets live in Android Keystore-backed storage instead of plain preferences. PinService stores only a random salt and a PBKDF2-HMAC-SHA256 hash and verifies it in constant time. AppServices acts as the composition root that wires repositories and services for the screens. SSH connections use dartssh2, the interactive terminal uses xterm, SFTP and port forwarding reuse the active SSH client, WireGuard tunnels use the userspace GoBackend, and Herdr sessions call the Herdr CLI over an existing SSH connection.\n\n![SSH Vault quick connect form](/projects/ssh-vault/quick-connect.png)",
+      "howItWorks": "On launch the app checks whether a PIN exists: first-time users create a 6-digit PIN, returning users unlock the vault, and biometric unlock can be enabled in Settings. Profiles group servers and tunnels, and the active profile feeds the dashboard and quick actions. Connecting to a server runs trust-on-first-use host key verification; a changed fingerprint is surfaced as an explicit warning before reconnecting. Keys can be generated on the device as Ed25519 or RSA (2048/4096), or imported from an OpenSSH private key, and only the public key is shown for sharing. The terminal adds a shortcut bar for Esc, Tab, Ctrl, Alt and arrows, SFTP handles browsing and transfers, port forwarding covers local, remote and SOCKS, and network tools provide ping and traceroute. Herdr lists remote agents, reads visible terminal snapshots passively and sends follow-up prompts over SSH.\n\n![SSH Vault settings: language, biometric unlock, lock timeout and appearance](/projects/ssh-vault/settings.png)",
+      "results": "The app is a working Android build with a debug APK produced from the repository. Unit and widget tests cover the models, the responsive PIN layout, and an optional SSH probe that exercises the real key parser, repositories and SSH service against a server when credentials are supplied. The vault holds profiles, server configs, keys, WireGuard tunnels and trusted host keys; the known limitations are that it targets Android only, one WireGuard tunnel can be active at a time, and SFTP and port forwarding require an open SSH connection. The repository documents the security model, WireGuard split-tunnel notes and key setup steps."
+    },
+    "diagram": {
+      "title": "Vault to network path",
+      "caption": "Credentials stay in Android Keystore-backed storage; SSH, WireGuard and Herdr traffic leaves through separate paths from the same app.",
+      "nodes": [
+        {
+          "id": "ui",
+          "label": "PIN lock + vault UI",
+          "kind": "client"
+        },
+        {
+          "id": "secure",
+          "label": "SecureStore (Android Keystore)",
+          "kind": "data"
+        },
+        {
+          "id": "ssh",
+          "label": "SshService (dartssh2)",
+          "kind": "service"
+        },
+        {
+          "id": "wg",
+          "label": "WireGuard tunnel (GoBackend)",
+          "kind": "service"
+        },
+        {
+          "id": "herdr",
+          "label": "Herdr agent chat",
+          "kind": "service"
+        },
+        {
+          "id": "remote",
+          "label": "Remote servers + private networks",
+          "kind": "device"
+        }
+      ],
+      "edges": [
+        {
+          "from": "ui",
+          "to": "secure",
+          "label": "unlock / load secrets"
+        },
+        {
+          "from": "secure",
+          "to": "ssh",
+          "label": "keys, passwords, known hosts"
+        },
+        {
+          "from": "secure",
+          "to": "wg",
+          "label": "wg-quick configs"
+        },
+        {
+          "from": "ssh",
+          "to": "remote",
+          "label": "terminal, SFTP, forwarding, ping"
+        },
+        {
+          "from": "ssh",
+          "to": "herdr",
+          "label": "agent list / read / prompt"
+        },
+        {
+          "from": "herdr",
+          "to": "remote",
+          "label": "Herdr CLI over SSH"
+        },
+        {
+          "from": "wg",
+          "to": "remote",
+          "label": "encrypted tunnel"
+        }
+      ]
+    }
+  },
+  {
     "slug": "input-leap-fork",
     "title": "Input Leap Fork: Native Cross-Device Workflow",
     "tagline": "A fork of Input Leap that adds low-latency input, cross-device file transfer, screenshot sharing, and a modern Qt interface.",
